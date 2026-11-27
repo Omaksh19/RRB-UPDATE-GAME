@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RRB NTPC Express — PYQ Rapid Fire | RRB Updates</title>
+  <title>RRB NTPC Express — 40 PYQ Challenge | Er. Onkar Dhuri</title>
 
-  <!-- Google Fonts: Inter + Noto Sans Devanagari -->
+  <!-- Optional Google Fonts with clean system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,18 +17,19 @@
       theme: {
         extend: {
           colors: {
-            railBg: '#0A1628',
-            railCard: '#13233A',
-            railBorder: '#1E3A5F',
-            railText: '#F8FAFC',
+            dayBg: '#F4F7FB',
+            railRoyal: '#0B3D91',
+            railBlue: '#1D4ED8',
             railSaffron: '#F97316',
-            railGreen: '#16A34A',
-            railRed: '#DC2626',
-            railAmber: '#FBBF24',
+            sigGreen: '#16A34A',
+            sigAmber: '#D97706',
+            sigRed: '#DC2626',
+            inkDark: '#0F172A',
+            inkMuted: '#475569',
           },
           fontFamily: {
-            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
         },
       },
@@ -36,42 +37,32 @@
   </script>
 
   <style>
+    /* Base Daylight Theme Setup */
     html, body {
-      background-color: #0A1628;
-      color: #F8FAFC;
+      background-color: #F4F7FB;
+      color: #0F172A;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    /* Subtle metallic cockpit grid texture */
-    .cockpit-bg {
-      background-color: #0A1628;
+    /* Subtle Daylight Architectural Grid Background */
+    .daylight-bg {
+      background-color: #F4F7FB;
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(30, 58, 95, 0.45) 0%, transparent 65%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 24px 24px, 24px 24px;
+        radial-gradient(circle at 50% -10%, rgba(29, 78, 216, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 95% 15%, rgba(249, 115, 22, 0.06) 0%, transparent 40%);
     }
 
-    /* Digital LED Station Display Readout */
-    .led-display {
-      background: #060D18;
-      border: 1px solid #1E3A5F;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
-      text-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
-    }
-
-    /* Smooth screen entrance */
+    /* Smooth Card & Screen Animations */
     @keyframes fadeSlideUp {
-      0% { opacity: 0; transform: translateY(12px); }
+      0% { opacity: 0; transform: translateY(10px); }
       100% { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
-      animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Feedback micro-animations */
     @keyframes shakeWrong {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-5px); }
@@ -84,718 +75,1072 @@
     }
 
     @keyframes pulseUrgent {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
     .animate-urgent {
       animation: pulseUrgent 0.65s infinite;
     }
 
-    /* Smooth train movement along SVG track */
+    /* Smooth Vande Bharat Train Glide */
     #trainGroup {
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Tactile button press */
+    /* Tactile Button Interaction */
     .btn-tactile {
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
     .btn-tactile:active:not(:disabled) {
-      transform: scale(0.975);
+      transform: scale(0.98);
     }
 
-    /* E-Ticket perforated divider */
+    /* IRCTC E-Ticket Perforated Divider */
     .ticket-perforation {
       position: relative;
-      border-top: 2px dashed #1E3A5F;
+      border-top: 2px dashed #CBD5E1;
     }
     .ticket-perforation::before,
     .ticket-perforation::after {
       content: '';
       position: absolute;
-      top: -10px;
-      width: 18px;
-      height: 18px;
-      background-color: #0A1628;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      background-color: #F4F7FB;
       border-radius: 9999px;
-      border: 1px solid #1E3A5F;
+      border: 1px solid #E2E8F0;
     }
-    .ticket-perforation::before { left: -26px; }
-    .ticket-perforation::after { right: -26px; }
+    .ticket-perforation::before { left: -30px; }
+    .ticket-perforation::after { right: -30px; }
+
+    /* Custom Scrollbar for Review List */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
   </style>
 </head>
-<body class="cockpit-bg min-h-screen flex flex-col selection:bg-railSaffron selection:text-white">
+<body class="daylight-bg min-h-screen flex flex-col selection:bg-railBlue selection:text-white">
 
   <!-- =========================================================
-       TOP COCKPIT HEADER BAR
+       STICKY TOP NAVBAR (Daylight White + Royal Blue Accent)
        ========================================================= -->
-  <header class="sticky top-0 z-30 bg-[#081120]/95 backdrop-blur-md border-b border-railBorder">
-    <div class="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-railCard border border-railBorder flex items-center justify-center shadow-inner relative overflow-hidden">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-[860px] mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-railRoyal to-railBlue flex items-center justify-center shadow-sm shrink-0 relative overflow-hidden">
           <div class="absolute bottom-0 inset-x-0 h-1 bg-railSaffron"></div>
-          <svg class="w-5 h-5 text-railAmber" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2l2-2h4l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z"/>
           </svg>
         </div>
-        <div>
-          <h1 class="text-sm font-extrabold tracking-tight text-railText leading-tight">RRB NTPC Express</h1>
-          <p class="text-[11px] font-semibold text-railAmber leading-tight">RRB Updates • PYQ Rapid Fire</p>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-railRoyal leading-tight truncate">
+            RRB NTPC Express
+          </h1>
+          <p class="text-[11px] font-semibold text-inkMuted leading-tight truncate">
+            40 PYQ Challenge • Vande Bharat Edition
+          </p>
         </div>
       </div>
 
-      <!-- Sound ON/OFF Toggle -->
-      <button
-        id="soundToggleBtn"
-        type="button"
-        aria-label="Toggle Sound"
-        class="btn-tactile flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-railCard hover:bg-[#192E4C] border border-railBorder text-xs font-bold text-railText"
-      >
-        <span id="soundIcon">🔊</span>
-        <span id="soundLabel" class="font-mono text-[11px] text-railAmber">ON</span>
-      </button>
+      <!-- Right Controls: Home (when in quiz) + Sound Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="navHomeBtn"
+          type="button"
+          class="hidden btn-tactile px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-inkDark"
+        >
+          🏠 Home
+        </button>
+
+        <button
+          id="soundToggleBtn"
+          type="button"
+          aria-label="Toggle Sound"
+          class="btn-tactile flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-bold text-railRoyal"
+        >
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="font-mono text-[11px]">ON</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- =========================================================
-       REALISTIC SVG INDIAN RAILWAYS TRACK & 3-ASPECT SIGNAL HEADER
+       ANIMATED VANDE BHARAT TRACK & 3-ASPECT SIGNAL VISUAL
        ========================================================= -->
-  <section class="w-full max-w-md mx-auto px-4 pt-3">
-    <div class="rounded-2xl bg-[#07101E] border border-railBorder overflow-hidden shadow-lg">
-      <!-- Top Mini Station Telemetry Strip -->
-      <div class="px-3 py-1.5 bg-[#0D1B30] border-b border-railBorder/70 flex items-center justify-between text-[10px] font-mono tracking-wider uppercase text-slate-400">
-        <span class="flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-railGreen animate-pulse"></span>
-          <span>SECTION: NTPC-2026</span>
+  <section class="w-full max-w-[860px] mx-auto px-4 pt-3.5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Top Telemetry Strip -->
+      <div class="px-4 py-1.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-[11px] font-mono font-bold text-inkMuted">
+        <span class="flex items-center gap-1.5 truncate">
+          <span class="w-2 h-2 rounded-full bg-sigGreen animate-pulse shrink-0"></span>
+          <span id="trackModeLabel" class="truncate text-railRoyal">VANDE BHARAT CORRIDOR • READY</span>
         </span>
-        <span id="stationProgressLabel" class="text-railAmber font-bold">PLATFORM 0 / 10</span>
+        <span id="stationProgressLabel" class="text-railSaffron shrink-0 ml-2">KM 0 / 10</span>
       </div>
 
-      <!-- SVG Track, OHE Poles, Vande Bharat / WAP-7 Train & 3-Aspect Signal -->
-      <svg viewBox="0 0 420 96" class="w-full h-auto block" role="img" aria-label="Indian Railways Express Train and 3-Aspect Signal">
+      <!-- Crisp Daylight SVG Railway Track, OHE Masts, Vande Bharat Express & 3-Aspect Signal -->
+      <svg viewBox="0 0 640 106" class="w-full h-auto block" role="img" aria-label="Vande Bharat Express Train on Railway Track with 3-Aspect Signal">
         <defs>
-          <!-- Night sky gradient -->
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#07101E" />
-            <stop offset="100%" stop-color="#0F223D" />
+          <!-- Bright Daylight Sky Gradient -->
+          <linearGradient id="daySky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E0F2FE" />
+            <stop offset="65%" stop-color="#F0F9FF" />
+            <stop offset="100%" stop-color="#FFFFFF" />
           </linearGradient>
-          <!-- Headlight beam cone -->
-          <linearGradient id="headlightGrad" x1="0" y1="0.5" x2="1" y2="0.5">
-            <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.75" />
-            <stop offset="100%" stop-color="#FDE68A" stop-opacity="0" />
+          <!-- Subtle LED Headlight Cone -->
+          <linearGradient id="ledCone" x1="0" y1="0.5" x2="1" y2="0.5">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#FEF3C7" stop-opacity="0" />
           </linearGradient>
           <!-- Signal Glow Filters -->
-          <filter id="glowRed" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-          <filter id="glowYellow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2.5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
           <filter id="glowGreen" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glowAmber" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="blur" />
+            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glowRed" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="2.5" result="blur" />
             <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
         </defs>
 
-        <!-- Background Sky -->
-        <rect x="0" y="0" width="420" height="96" fill="url(#skyGrad)" />
+        <!-- Sky Background -->
+        <rect x="0" y="0" width="640" height="82" fill="url(#daySky)" />
 
-        <!-- Distant Horizon Line -->
-        <rect x="0" y="72" width="420" height="24" fill="#0A1424" />
+        <!-- Soft Daylight Clouds -->
+        <g fill="#FFFFFF" opacity="0.85">
+          <ellipse cx="90" cy="24" rx="28" ry="8" />
+          <ellipse cx="108" cy="21" rx="18" ry="7" />
+          <ellipse cx="310" cy="19" rx="34" ry="8" />
+          <ellipse cx="332" cy="17" rx="20" ry="7" />
+          <ellipse cx="515" cy="25" rx="26" ry="7" />
+        </g>
+
+        <!-- Distant Soft Hills / City Silhouette -->
+        <path d="M 0 82 Q 80 62 170 76 T 360 72 T 540 76 L 640 70 L 640 82 Z" fill="#DBEAFE" opacity="0.7" />
+
+        <!-- Ground Ballast Bed -->
+        <rect x="0" y="82" width="640" height="24" fill="#F1F5F9" />
 
         <!-- Overhead OHE Catenary Wires -->
-        <line x1="0" y1="18" x2="420" y2="18" stroke="#334155" stroke-width="0.9" />
-        <line x1="0" y1="26" x2="420" y2="26" stroke="#475569" stroke-width="1.1" />
+        <line x1="0" y1="20" x2="640" y2="20" stroke="#94A3B8" stroke-width="0.9" />
+        <line x1="0" y1="29" x2="640" y2="29" stroke="#64748B" stroke-width="1.1" />
 
-        <!-- OHE Mast Poles -->
-        <g stroke="#293E5C" stroke-width="2">
-          <line x1="40" y1="12" x2="40" y2="78" />
-          <line x1="40" y1="18" x2="54" y2="26" stroke-width="1.2" />
+        <!-- OHE Electric Mast Poles -->
+        <g stroke="#94A3B8" stroke-width="2">
+          <line x1="55" y1="12" x2="55" y2="85" />
+          <line x1="55" y1="20" x2="72" y2="29" stroke-width="1.3" />
 
-          <line x1="145" y1="12" x2="145" y2="78" />
-          <line x1="145" y1="18" x2="159" y2="26" stroke-width="1.2" />
+          <line x1="205" y1="12" x2="205" y2="85" />
+          <line x1="205" y1="20" x2="222" y2="29" stroke-width="1.3" />
 
-          <line x1="250" y1="12" x2="250" y2="78" />
-          <line x1="250" y1="18" x2="264" y2="26" stroke-width="1.2" />
+          <line x1="355" y1="12" x2="355" y2="85" />
+          <line x1="355" y1="20" x2="372" y2="29" stroke-width="1.3" />
 
-          <line x1="355" y1="12" x2="355" y2="78" />
-          <line x1="355" y1="18" x2="369" y2="26" stroke-width="1.2" />
+          <line x1="505" y1="12" x2="505" y2="85" />
+          <line x1="505" y1="20" x2="522" y2="29" stroke-width="1.3" />
         </g>
 
-        <!-- Station Milestone Markers (1 to 10) -->
-        <g id="stationDots" fill="#1E3A5F">
-          <circle cx="28" cy="87" r="2" />
-          <circle cx="64" cy="87" r="2" />
-          <circle cx="100" cy="87" r="2" />
-          <circle cx="136" cy="87" r="2" />
-          <circle cx="172" cy="87" r="2" />
-          <circle cx="208" cy="87" r="2" />
-          <circle cx="244" cy="87" r="2" />
-          <circle cx="280" cy="87" r="2" />
-          <circle cx="316" cy="87" r="2" />
-          <circle cx="352" cy="87" r="2" />
+        <!-- Railway Sleepers & Steel Track -->
+        <rect x="0" y="83" width="640" height="5" fill="#CBD5E1" />
+        <g stroke="#64748B" stroke-width="2.5">
+          <line x1="12" y1="83" x2="12" y2="89" /><line x1="28" y1="83" x2="28" y2="89" />
+          <line x1="44" y1="83" x2="44" y2="89" /><line x1="60" y1="83" x2="60" y2="89" />
+          <line x1="76" y1="83" x2="76" y2="89" /><line x1="92" y1="83" x2="92" y2="89" />
+          <line x1="108" y1="83" x2="108" y2="89" /><line x1="124" y1="83" x2="124" y2="89" />
+          <line x1="140" y1="83" x2="140" y2="89" /><line x1="156" y1="83" x2="156" y2="89" />
+          <line x1="172" y1="83" x2="172" y2="89" /><line x1="188" y1="83" x2="188" y2="89" />
+          <line x1="204" y1="83" x2="204" y2="89" /><line x1="220" y1="83" x2="220" y2="89" />
+          <line x1="236" y1="83" x2="236" y2="89" /><line x1="252" y1="83" x2="252" y2="89" />
+          <line x1="268" y1="83" x2="268" y2="89" /><line x1="284" y1="83" x2="284" y2="89" />
+          <line x1="300" y1="83" x2="300" y2="89" /><line x1="316" y1="83" x2="316" y2="89" />
+          <line x1="332" y1="83" x2="332" y2="89" /><line x1="348" y1="83" x2="348" y2="89" />
+          <line x1="364" y1="83" x2="364" y2="89" /><line x1="380" y1="83" x2="380" y2="89" />
+          <line x1="396" y1="83" x2="396" y2="89" /><line x1="412" y1="83" x2="412" y2="89" />
+          <line x1="428" y1="83" x2="428" y2="89" /><line x1="444" y1="83" x2="444" y2="89" />
+          <line x1="460" y1="83" x2="460" y2="89" /><line x1="476" y1="83" x2="476" y2="89" />
+          <line x1="492" y1="83" x2="492" y2="89" /><line x1="508" y1="83" x2="508" y2="89" />
+          <line x1="524" y1="83" x2="524" y2="89" /><line x1="540" y1="83" x2="540" y2="89" />
+          <line x1="556" y1="83" x2="556" y2="89" /><line x1="572" y1="83" x2="572" y2="89" />
+          <line x1="588" y1="83" x2="588" y2="89" /><line x1="604" y1="83" x2="604" y2="89" />
+          <line x1="620" y1="83" x2="620" y2="89" />
+        </g>
+        <!-- Polished Steel Rail Line -->
+        <line x1="0" y1="83" x2="640" y2="83" stroke="#334155" stroke-width="2" />
+
+        <!-- KM Milestone Dots along Bottom -->
+        <g fill="#94A3B8" font-family="monospace" font-size="7" font-weight="bold">
+          <circle cx="30" cy="96" r="2" fill="#0B3D91" />
+          <circle cx="145" cy="96" r="2" />
+          <circle cx="260" cy="96" r="2" />
+          <circle cx="375" cy="96" r="2" />
+          <circle cx="490" cy="96" r="2" />
+          <circle cx="570" cy="96" r="2.2" fill="#16A34A" />
         </g>
 
-        <!-- Detailed Railway Track (Ballast + Sleepers + Steel Rails) -->
-        <rect x="0" y="76" width="420" height="5" fill="#1E293B" />
-        <!-- Sleepers -->
-        <g stroke="#334155" stroke-width="2.5">
-          <line x1="8" y1="76" x2="8" y2="82" /><line x1="20" y1="76" x2="20" y2="82" />
-          <line x1="32" y1="76" x2="32" y2="82" /><line x1="44" y1="76" x2="44" y2="82" />
-          <line x1="56" y1="76" x2="56" y2="82" /><line x1="68" y1="76" x2="68" y2="82" />
-          <line x1="80" y1="76" x2="80" y2="82" /><line x1="92" y1="76" x2="92" y2="82" />
-          <line x1="104" y1="76" x2="104" y2="82" /><line x1="116" y1="76" x2="116" y2="82" />
-          <line x1="128" y1="76" x2="128" y2="82" /><line x1="140" y1="76" x2="140" y2="82" />
-          <line x1="152" y1="76" x2="152" y2="82" /><line x1="164" y1="76" x2="164" y2="82" />
-          <line x1="176" y1="76" x2="176" y2="82" /><line x1="188" y1="76" x2="188" y2="82" />
-          <line x1="200" y1="76" x2="200" y2="82" /><line x1="212" y1="76" x2="212" y2="82" />
-          <line x1="224" y1="76" x2="224" y2="82" /><line x1="236" y1="76" x2="236" y2="82" />
-          <line x1="248" y1="76" x2="248" y2="82" /><line x1="260" y1="76" x2="260" y2="82" />
-          <line x1="272" y1="76" x2="272" y2="82" /><line x1="284" y1="76" x2="284" y2="82" />
-          <line x1="296" y1="76" x2="296" y2="82" /><line x1="308" y1="76" x2="308" y2="82" />
-          <line x1="320" y1="76" x2="320" y2="82" /><line x1="332" y1="76" x2="332" y2="82" />
-          <line x1="344" y1="76" x2="344" y2="82" /><line x1="356" y1="76" x2="356" y2="82" />
-          <line x1="368" y1="76" x2="368" y2="82" /><line x1="380" y1="76" x2="380" y2="82" />
-          <line x1="392" y1="76" x2="392" y2="82" /><line x1="404" y1="76" x2="404" y2="82" />
-        </g>
-        <!-- Steel Rail Top -->
-        <line x1="0" y1="76" x2="420" y2="76" stroke="#94A3B8" stroke-width="1.6" />
+        <!-- SLEEK MOVING VANDE BHARAT EXPRESS TRAIN -->
+        <g id="trainGroup" transform="translate(14, 0)">
+          <!-- LED Headlight Cone -->
+          <polygon points="122,68 182,58 182,81 122,74" fill="url(#ledCone)" />
 
-        <!-- MOVING VANDE BHARAT / WAP-7 INSPIRED EXPRESS TRAIN -->
-        <g id="trainGroup" transform="translate(8, 0)">
-          <!-- Headlight Beam -->
-          <polygon points="88,63 145,53 145,74 88,68" fill="url(#headlightGrad)" />
+          <!-- Pantograph Contacting OHE Wire -->
+          <polyline points="34,48 44,37 37,29" fill="none" stroke="#475569" stroke-width="1.6" />
+          <line x1="30" y1="29" x2="45" y2="29" stroke="#1E293B" stroke-width="2" />
 
-          <!-- Pantograph touching OHE wire -->
-          <polyline points="24,44 31,34 25,26" fill="none" stroke="#94A3B8" stroke-width="1.4" />
-          <line x1="20" y1="26" x2="31" y2="26" stroke="#CBD5E1" stroke-width="1.8" />
+          <!-- Aerodynamic Pure White Vande Bharat Body -->
+          <path d="M 4 49 L 98 49 C 110 49 119 56 124 68 L 125 76 C 125 78 122 80 118 80 L 4 80 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
 
-          <!-- Train Body (Sleek Aerodynamic Nose) -->
-          <path d="M 4 44 L 74 44 C 81 44 86 50 89 60 L 90 69 C 90 71 88 73 85 73 L 4 73 Z" fill="#F8FAFC" />
+          <!-- Signature Royal Blue & Saffron Vande Bharat Stripes -->
+          <path d="M 4 65 L 121 65 L 124 70 L 4 70 Z" fill="#0B3D91" />
+          <path d="M 4 71 L 124 71 L 125 74.5 L 4 74.5 Z" fill="#F97316" />
 
-          <!-- Signature Indian Railways Saffron/Orange & Navy Livery Stripes -->
-          <path d="M 4 58 L 87 58 L 89 63 L 4 63 Z" fill="#F97316" />
-          <path d="M 4 64 L 89 64 L 90 67 L 4 67 Z" fill="#0F294A" />
+          <!-- Roof AC Unit -->
+          <rect x="14" y="46" width="68" height="3" rx="1.5" fill="#94A3B8" />
 
-          <!-- Roof Equipment -->
-          <rect x="10" y="42" width="54" height="2.5" rx="1" fill="#64748B" />
+          <!-- Sleek Black Cockpit Windshield -->
+          <path d="M 96 52 L 107 52 C 113 52 117 56 119 62 L 96 62 Z" fill="#0F172A" />
+          <line x1="101" y1="53" x2="107" y2="61" stroke="#38BDF8" stroke-width="1" opacity="0.7" />
 
-          <!-- Cockpit Windshield -->
-          <path d="M 70 46 L 78 46 C 82 46 84 50 85 55 L 70 55 Z" fill="#0A1628" />
-          <line x1="73" y1="47" x2="77" y2="54" stroke="#38BDF8" stroke-width="0.8" opacity="0.6" />
-
-          <!-- Passenger / Engine Windows -->
-          <rect x="10" y="48" width="14" height="7" rx="1.5" fill="#0F172A" />
-          <rect x="28" y="48" width="14" height="7" rx="1.5" fill="#0F172A" />
-          <rect x="46" y="48" width="18" height="7" rx="1.5" fill="#0F172A" />
+          <!-- Continuous Panoramic Coach Windows -->
+          <rect x="12" y="54" width="20" height="8" rx="2" fill="#1E293B" />
+          <rect x="37" y="54" width="20" height="8" rx="2" fill="#1E293B" />
+          <rect x="62" y="54" width="26" height="8" rx="2" fill="#1E293B" />
 
           <!-- Glowing LED Headlight -->
-          <circle cx="87.5" cy="65.5" r="2.2" fill="#FEF08A" />
+          <circle cx="121.5" cy="72" r="2.5" fill="#FBBF24" stroke="#F97316" stroke-width="0.8" />
 
-          <!-- Bogies & Wheels -->
-          <rect x="12" y="72" width="22" height="3" fill="#334155" />
-          <circle cx="17" cy="74.5" r="2.4" fill="#64748B" stroke="#0F172A" stroke-width="1" />
-          <circle cx="29" cy="74.5" r="2.4" fill="#64748B" stroke="#0F172A" stroke-width="1" />
+          <!-- Bogies & Rotating-Style Wheels -->
+          <rect x="16" y="79" width="28" height="3" rx="1" fill="#334155" />
+          <circle cx="22" cy="81.5" r="3" fill="#475569" stroke="#0F172A" stroke-width="1.2" />
+          <circle cx="38" cy="81.5" r="3" fill="#475569" stroke="#0F172A" stroke-width="1.2" />
 
-          <rect x="54" y="72" width="22" height="3" fill="#334155" />
-          <circle cx="59" cy="74.5" r="2.4" fill="#64748B" stroke="#0F172A" stroke-width="1" />
-          <circle cx="71" cy="74.5" r="2.4" fill="#64748B" stroke="#0F172A" stroke-width="1" />
+          <rect x="74" y="79" width="28" height="3" rx="1" fill="#334155" />
+          <circle cx="80" cy="81.5" r="3" fill="#475569" stroke="#0F172A" stroke-width="1.2" />
+          <circle cx="96" cy="81.5" r="3" fill="#475569" stroke="#0F172A" stroke-width="1.2" />
         </g>
 
-        <!-- REALISTIC 3-ASPECT RAILWAY SIGNAL POST (Right Side) -->
-        <g id="signalPost" transform="translate(386, 12)">
-          <!-- Signal Pole -->
-          <rect x="8" y="34" width="4" height="38" fill="#475569" />
-          <rect x="4" y="68" width="12" height="4" rx="1" fill="#334155" />
-          <!-- Black Signal Housing with White Border -->
-          <rect x="1" y="2" width="18" height="40" rx="5" fill="#090D16" stroke="#CBD5E1" stroke-width="1.2" />
-          <!-- Top Lens: GREEN -->
-          <circle id="sigGreen" cx="10" cy="11" r="4.2" fill="#14532D" />
-          <!-- Middle Lens: YELLOW / AMBER -->
-          <circle id="sigYellow" cx="10" cy="22" r="4.2" fill="#FBBF24" filter="url(#glowYellow)" />
-          <!-- Bottom Lens: RED -->
-          <circle id="sigRed" cx="10" cy="33" r="4.2" fill="#450A0A" />
+        <!-- LIVE 3-ASPECT INDIAN RAILWAYS SIGNAL POST -->
+        <g id="signalPost" transform="translate(598, 12)">
+          <!-- Signal Mast -->
+          <rect x="9" y="38" width="4.5" height="36" fill="#475569" />
+          <rect x="5" y="71" width="13" height="4" rx="1" fill="#334155" />
+          <!-- Signal Head Housing -->
+          <rect x="1" y="2" width="20" height="44" rx="6" fill="#0F172A" stroke="#94A3B8" stroke-width="1.4" />
+          <!-- Top: GREEN -->
+          <circle id="sigGreen" cx="11" cy="12" r="4.6" fill="#14532D" />
+          <!-- Middle: AMBER / YELLOW -->
+          <circle id="sigAmber" cx="11" cy="24" r="4.6" fill="#F59E0B" filter="url(#glowAmber)" />
+          <!-- Bottom: RED -->
+          <circle id="sigRed" cx="11" cy="36" r="4.6" fill="#450A0A" />
         </g>
       </svg>
     </div>
   </section>
 
   <!-- =========================================================
-       MAIN GAME CONTAINER
+       MAIN RESPONSIVE CONTENT AREA (Max 860px for Desktop)
        ========================================================= -->
-  <main class="flex-1 w-full max-w-md mx-auto px-4 py-4 flex flex-col">
+  <main class="flex-1 w-full max-w-[860px] mx-auto px-4 py-5 flex flex-col">
 
     <!-- =======================================================
-         SCREEN 1: START SCREEN
+         SCREEN 1: HOME & LEVEL SELECTION SCREEN
          ======================================================= -->
-    <section id="startScreen" class="animate-fade-up flex-1 flex flex-col justify-center">
-      <div class="bg-railCard rounded-2xl border border-railBorder shadow-2xl overflow-hidden">
-        <!-- Station Board Banner -->
-        <div class="px-5 py-5 bg-gradient-to-b from-[#172B47] to-railCard border-b border-railBorder text-center">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-railSaffron/15 border border-railSaffron/40 text-railSaffron text-[11px] font-bold tracking-wide mb-2.5">
-            <span>🚆</span>
-            <span>RRB UPDATES WHATSAPP STUDY GROUP</span>
+    <section id="homeScreen" class="animate-fade-up space-y-5">
+
+      <!-- Passenger Profile & Quick Rules Hero Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-railSaffron text-xs font-bold">
+              <span>🚆</span>
+              <span>40 Real RRB NTPC PYQs • Easy + Medium + Hard</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-inkDark tracking-tight">
+              तुमची Express निवडा आणि सराव सुरू करा!
+            </h2>
+            <p class="text-xs sm:text-sm text-inkMuted">
+              खऱ्या परीक्षेसारखी <strong class="text-sigGreen">+1.00</strong> बरोबर व <strong class="text-sigRed">-0.33</strong> निगेटिव्ह मार्किंग प्रणाली (Skip = 0 Marks).
+            </p>
           </div>
-          <h2 class="text-xl font-extrabold text-railText leading-snug">
-            RRB NTPC Express — PYQ Rapid Fire
-          </h2>
-          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-            खऱ्या रेल्वे परीक्षेचा अनुभव घ्या, निगेटिव्ह मार्किंग टाळा आणि तुमचा E-Ticket स्कोरकार्ड ग्रुपवर शेअर करा.
-          </p>
+
+          <!-- Test Train Horn Button -->
+          <button
+            id="testHornBtn"
+            type="button"
+            class="btn-tactile shrink-0 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-railRoyal font-bold text-xs sm:text-sm flex items-center justify-center gap-2"
+          >
+            <span>📯</span>
+            <span>Test Train Horn</span>
+          </button>
         </div>
 
-        <div class="p-5 space-y-4">
-          <!-- RRB Exam Rules Badge Grid -->
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
-            <div class="bg-[#0D1A2D] rounded-xl p-3 border border-railBorder/80 flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-railGreen/15 border border-railGreen/40 text-railGreen font-mono font-extrabold flex items-center justify-center shrink-0">+1</span>
-              <div>
-                <p class="font-bold text-railText">बरोबर उत्तर</p>
-                <p class="text-[10px] text-slate-400">10 Real PYQs</p>
-              </div>
-            </div>
-            <div class="bg-[#0D1A2D] rounded-xl p-3 border border-railBorder/80 flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-railRed/15 border border-railRed/40 text-railRed font-mono font-extrabold flex items-center justify-center shrink-0 text-[10px]">-0.33</span>
-              <div>
-                <p class="font-bold text-railText">Negative Mark</p>
-                <p class="text-[10px] text-slate-400">1/3rd कपात</p>
-              </div>
-            </div>
-            <div class="bg-[#0D1A2D] rounded-xl p-3 border border-railBorder/80 flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-railAmber/15 border border-railAmber/40 text-railAmber font-mono font-extrabold flex items-center justify-center shrink-0 text-[11px]">20s</span>
-              <div>
-                <p class="font-bold text-railText">वेळ मर्यादा</p>
-                <p class="text-[10px] text-slate-400">प्रति प्रश्न टायमर</p>
-              </div>
-            </div>
-            <div class="bg-[#0D1A2D] rounded-xl p-3 border border-railBorder/80 flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-slate-700/50 border border-slate-500/40 text-slate-200 font-mono font-extrabold flex items-center justify-center shrink-0">0</span>
-              <div>
-                <p class="font-bold text-railText">Skip सुविधा</p>
-                <p class="text-[10px] text-slate-400">मार्क कपात नाही</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Passenger / Player Name Input -->
-          <div>
-            <label for="playerNameInput" class="block text-xs font-bold text-slate-300 mb-1.5">
-              विद्यार्थ्याचे नाव (Passenger Name)
+        <!-- Passenger Name Input Row -->
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-end gap-3">
+          <div class="flex-1">
+            <label for="playerNameInput" class="block text-xs font-bold text-inkDark mb-1.5">
+              विद्यार्थ्याचे नाव (Passenger Name — E-Ticket वर दिसेल)
             </label>
             <input
               id="playerNameInput"
               type="text"
-              maxlength="28"
-              placeholder="उदा. ओंकार धुरी"
+              maxlength="30"
+              placeholder="तुमचं नाव लिहा (उदा. राहुल पाटील)"
               autocomplete="name"
-              class="w-full px-4 py-3 rounded-xl bg-[#0A1628] border border-railBorder focus:border-railSaffron focus:ring-2 focus:ring-railSaffron/30 outline-none text-sm font-semibold text-railText placeholder:text-slate-500 transition"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 focus:bg-white border border-slate-300 focus:border-railBlue focus:ring-4 focus:ring-blue-500/15 outline-none text-sm sm:text-base font-semibold text-inkDark placeholder:text-slate-400 transition"
             />
-            <p id="nameErrorMsg" class="hidden text-xs font-semibold text-red-400 mt-1.5">
-              कृपया प्रवास सुरू करण्यापूर्वी तुमचं नाव लिहा.
+            <p id="nameErrorMsg" class="hidden text-xs font-bold text-sigRed mt-1">
+              ⚠️ कृपया कोणतीही लेव्हल सुरू करण्यापूर्वी तुमचं नाव लिहा!
             </p>
           </div>
 
-          <!-- Action Buttons: Start Journey + Test Train Horn -->
-          <div class="space-y-2.5 pt-1">
-            <button
-              id="startGameBtn"
-              type="button"
-              class="btn-tactile w-full py-3.5 px-5 rounded-xl bg-railSaffron hover:bg-orange-500 text-white font-extrabold text-sm shadow-lg shadow-orange-600/25 flex items-center justify-center gap-2"
-            >
-              <span>🚆 प्रवास सुरू करा (Start Journey)</span>
-            </button>
+          <!-- Auto-Advance Preference Toggle -->
+          <label class="flex items-center gap-2.5 px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none shrink-0">
+            <input id="autoAdvanceToggle" type="checkbox" class="w-4 h-4 accent-railBlue rounded cursor-pointer" />
+            <span class="text-xs font-bold text-inkMuted">Auto-Next (2.5s)</span>
+          </label>
+        </div>
+      </div>
 
-            <button
-              id="testHornBtn"
-              type="button"
-              class="btn-tactile w-full py-2.5 px-4 rounded-xl bg-[#0D1A2D] hover:bg-[#162844] text-railAmber font-bold text-xs border border-railBorder flex items-center justify-center gap-2"
-            >
-              <span>📯 Test Train Horn (WAP-7 Dual-Tone)</span>
-            </button>
-          </div>
+      <!-- 5 Playable Levels Grid (Responsive: 1-col Mobile, 2-col Desktop) -->
+      <div>
+        <div class="flex items-center justify-between mb-3 px-1">
+          <h3 class="text-sm sm:text-base font-extrabold text-railRoyal flex items-center gap-2">
+            <span>🛤️</span>
+            <span>लेव्हल निवडा (Select Train / Level)</span>
+          </h3>
+          <span class="text-xs font-semibold text-inkMuted">Best Scores Auto-Saved</span>
+        </div>
+
+        <div id="levelsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Level Cards rendered dynamically via JS -->
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         SCREEN 2: QUIZ SCREEN
+         SCREEN 2: QUIZ GAMEPLAY SCREEN
          ======================================================= -->
-    <section id="quizScreen" class="hidden flex-1 flex flex-col space-y-3.5">
+    <section id="quizScreen" class="hidden flex-1 flex flex-col space-y-4">
 
-      <!-- Cockpit Telemetry Bar (Question #, Score, LED Timer) -->
-      <div class="bg-railCard rounded-2xl p-3 border border-railBorder shadow-md">
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <!-- Station / Question Counter -->
-          <div class="led-display px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-            <span class="text-[10px] font-mono text-slate-400">STN</span>
-            <span id="questionCounter" class="text-sm font-mono font-extrabold text-railText">1/10</span>
+      <!-- Top Quiz Telemetry Card -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <!-- Question Progress -->
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-railRoyal font-mono font-extrabold text-xs sm:text-sm">
+              Q <span id="questionCounter">1 / 10</span>
+            </span>
+            <span id="difficultyBadge" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold border">
+              Easy
+            </span>
+            <span id="categoryBadge" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-inkMuted text-xs font-bold">
+              Railways
+            </span>
           </div>
 
-          <!-- Live Score -->
-          <div class="led-display px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-            <span class="text-[10px] font-mono text-slate-400">SCORE</span>
-            <span id="liveScore" class="text-sm font-mono font-extrabold text-railAmber">0.00</span>
-          </div>
+          <!-- Live Score & Countdown Timer -->
+          <div class="flex items-center gap-2">
+            <div class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 flex items-center gap-1.5">
+              <span class="text-[11px] font-bold text-inkMuted">Score:</span>
+              <span id="liveScore" class="font-mono font-extrabold text-sm text-railRoyal tabular-nums">0.00</span>
+            </div>
 
-          <!-- Digital LED Countdown Timer -->
-          <div id="timerBadge" class="led-display px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-            <span class="text-xs">⏱</span>
-            <span id="timerText" class="text-sm font-mono font-extrabold text-railAmber tabular-nums">20s</span>
+            <div id="timerPill" class="px-3 py-1.5 rounded-xl bg-railRoyal text-white flex items-center gap-1.5 transition-colors">
+              <span class="text-xs">⏱️</span>
+              <span id="timerText" class="font-mono font-extrabold text-sm tabular-nums">20s</span>
+            </div>
           </div>
         </div>
 
-        <!-- 20-Second Visual Progress Bar -->
-        <div class="w-full h-1.5 bg-[#07101E] rounded-full overflow-hidden border border-railBorder/50">
+        <!-- Smooth Countdown Progress Bar -->
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
           <div
             id="timerBar"
-            class="h-full bg-railAmber rounded-full transition-all duration-1000 ease-linear"
+            class="h-full bg-gradient-to-r from-railBlue to-railSaffron rounded-full transition-all duration-1000 ease-linear"
             style="width: 100%;"
           ></div>
         </div>
       </div>
 
-      <!-- Question Card -->
-      <div id="questionCard" class="bg-railCard rounded-2xl p-4 sm:p-5 border border-railBorder shadow-lg animate-fade-up">
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <span id="categoryTag" class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#0A1628] border border-railBorder text-[10px] font-bold text-railAmber uppercase tracking-wider">
-            RRB NTPC PYQ
+      <!-- Question Display Card -->
+      <div id="questionCard" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm animate-fade-up">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="mobileCategoryLabel" class="sm:hidden text-[11px] font-bold text-railBlue bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-100">
+            Railways
           </span>
-          <span id="questionStatusTag" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-md"></span>
+          <span class="hidden sm:inline text-xs font-bold text-inkMuted">
+            📌 RRB NTPC Real PYQ
+          </span>
+          <span id="questionStatusTag" class="hidden text-xs font-extrabold px-2.5 py-1 rounded-lg border"></span>
         </div>
 
-        <h2 id="questionText" class="text-base sm:text-lg font-bold text-railText leading-relaxed">
-          <!-- Injected via JS -->
+        <h2 id="questionText" class="text-base sm:text-xl font-bold text-inkDark leading-relaxed">
+          <!-- Question injected via JS -->
         </h2>
       </div>
 
-      <!-- 4 Option Buttons -->
-      <div id="optionsContainer" class="space-y-2.5">
-        <!-- Injected via JS -->
+      <!-- 4 Answer Option Cards (1-Col on Mobile, 2x2 Grid on Desktop) -->
+      <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <!-- Options injected via JS -->
       </div>
 
-      <!-- Skip Button (Visible before answering) -->
-      <div id="skipWrapper">
+      <!-- Skip Action Row (Visible before answering) -->
+      <div id="skipWrapper" class="flex justify-end pt-1">
         <button
           id="skipBtn"
           type="button"
-          class="btn-tactile w-full py-3 px-4 rounded-xl bg-[#0E1C30] hover:bg-[#162844] text-slate-300 font-bold text-xs border border-railBorder flex items-center justify-center gap-2"
+          class="btn-tactile w-full md:w-auto px-5 py-3 rounded-xl bg-white hover:bg-slate-100 text-inkMuted font-bold text-xs sm:text-sm border border-slate-300 shadow-sm flex items-center justify-center gap-2"
         >
-          <span>⏭ Skip Question (0 Marks — Negative Marking टाळा)</span>
+          <span>⏭️ Skip करा (0 Marks — Negative टाळा)</span>
         </button>
       </div>
 
-      <!-- 1-Line Explanation & Next Station Button -->
+      <!-- Explanation & Next Station Controls (Visible after answering/skip/timeout) -->
       <div id="feedbackSection" class="hidden space-y-3 animate-fade-up">
-        <div class="bg-[#0D1C31] border-l-4 border-railAmber rounded-r-xl p-3.5 border-y border-r border-railBorder">
-          <p class="text-[11px] font-extrabold text-railAmber uppercase tracking-wider mb-1">
-            💡 स्पष्टीकरण (Explanation)
+        <div class="bg-blue-50/80 border-l-4 border-railBlue border-y border-r border-blue-200 rounded-r-2xl p-4">
+          <p class="text-xs font-extrabold text-railRoyal uppercase tracking-wide mb-1 flex items-center gap-1.5">
+            <span>💡</span>
+            <span>स्पष्टीकरण (Explanation)</span>
           </p>
-          <p id="explanationText" class="text-xs sm:text-sm text-slate-200 leading-relaxed font-medium">
-            <!-- Injected via JS -->
+          <p id="explanationText" class="text-xs sm:text-sm text-inkDark font-medium leading-relaxed">
+            <!-- Explanation injected via JS -->
           </p>
         </div>
 
-        <button
-          id="nextBtn"
-          type="button"
-          class="btn-tactile w-full py-3.5 px-5 rounded-xl bg-railSaffron hover:bg-orange-500 text-white font-extrabold text-sm shadow-lg shadow-orange-600/20 flex items-center justify-center gap-2"
-        >
-          <span id="nextBtnText">Next Station →</span>
-        </button>
+        <div class="flex justify-end">
+          <button
+            id="nextBtn"
+            type="button"
+            class="btn-tactile w-full md:w-auto px-7 py-3.5 rounded-xl bg-railSaffron hover:bg-orange-600 text-white font-extrabold text-sm sm:text-base shadow-md shadow-orange-500/20 flex items-center justify-center gap-2"
+          >
+            <span id="nextBtnText">Next Station →</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- =======================================================
-         SCREEN 3: INDIAN RAILWAYS E-TICKET / JOURNEY SCORECARD
+         SCREEN 3: IRCTC / INDIAN RAILWAYS E-TICKET SCORECARD
          ======================================================= -->
-    <section id="resultScreen" class="hidden animate-fade-up space-y-4 pb-6">
+    <section id="resultScreen" class="hidden animate-fade-up space-y-5 pb-4">
 
-      <!-- Realistic E-Ticket Scorecard -->
-      <div class="bg-railCard rounded-2xl border border-railBorder shadow-2xl overflow-hidden">
-        <!-- E-Ticket Top Header Band -->
-        <div class="bg-[#0D1C31] px-5 py-3.5 border-b border-railBorder flex items-center justify-between">
+      <!-- Authentic White & Royal Blue IRCTC E-Ticket Boarding Pass -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+        <!-- E-Ticket Royal Blue Header -->
+        <div class="bg-gradient-to-r from-railRoyal to-railBlue px-5 sm:px-6 py-4 text-white flex items-center justify-between gap-3">
           <div>
-            <p class="text-[10px] font-mono font-bold text-railSaffron tracking-widest uppercase">INDIAN RAILWAYS • E-SCORECARD</p>
-            <h2 class="text-sm font-extrabold text-railText">RRB NTPC Express (PYQ)</h2>
+            <p class="text-[10px] font-mono tracking-widest uppercase text-blue-200 font-bold">
+              INDIAN RAILWAYS • E-TICKET SCORECARD
+            </p>
+            <h2 id="ticketLevelName" class="text-base sm:text-lg font-extrabold leading-snug">
+              Vande Bharat Mixed Express
+            </h2>
           </div>
-          <div class="text-right">
-            <p class="text-[9px] font-mono text-slate-400">PNR / DATE</p>
-            <p id="resultDateBadge" class="text-[11px] font-mono font-bold text-railAmber"></p>
+          <div class="text-right shrink-0">
+            <p class="text-[10px] font-mono text-blue-200">PNR NO.</p>
+            <p id="ticketPnr" class="text-xs sm:text-sm font-mono font-extrabold text-amber-300 tracking-wider">
+              842-910426
+            </p>
           </div>
         </div>
 
-        <!-- Passenger & Rank Details -->
-        <div class="p-5 space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-[10px] font-mono uppercase text-slate-400">PASSENGER NAME</p>
-              <p id="finalPlayerName" class="text-lg font-extrabold text-railText truncate"></p>
+        <!-- E-Ticket Main Body -->
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- Passenger Info Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 items-start">
+            <div>
+              <p class="text-[10px] font-mono font-bold uppercase text-slate-400">PASSENGER NAME</p>
+              <p id="finalPlayerName" class="text-base sm:text-lg font-extrabold text-inkDark truncate"></p>
             </div>
-            <div class="text-right shrink-0">
-              <p class="text-[10px] font-mono uppercase text-slate-400">STATUS</p>
-              <span class="inline-block px-2 py-0.5 rounded bg-railGreen/20 border border-railGreen/50 text-railGreen font-mono text-[11px] font-extrabold">
-                CNF / DONE
+            <div>
+              <p class="text-[10px] font-mono font-bold uppercase text-slate-400">JOURNEY DATE</p>
+              <p id="resultDateBadge" class="text-sm font-mono font-bold text-inkDark"></p>
+            </div>
+            <div class="col-span-2 sm:col-span-1 sm:text-right">
+              <p class="text-[10px] font-mono font-bold uppercase text-slate-400">BOOKING STATUS</p>
+              <span class="inline-flex items-center gap-1 mt-0.5 px-2.5 py-0.5 rounded-full bg-green-50 border border-green-300 text-sigGreen font-mono text-xs font-extrabold">
+                ✓ CNF / QUALIFIED
               </span>
             </div>
           </div>
 
           <!-- Railway Rank Badge -->
-          <div class="bg-[#0A1628] rounded-xl p-3 border border-railBorder text-center">
-            <p class="text-[10px] font-mono uppercase tracking-wider text-slate-400">ASSIGNED RAILWAY RANK</p>
-            <p id="rankBadgeText" class="text-sm font-extrabold text-railAmber mt-0.5"></p>
+          <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3.5 text-center">
+            <p class="text-[10px] font-mono font-bold uppercase tracking-wider text-railBlue">
+              AWARDED RAILWAY CADRE / RANK
+            </p>
+            <p id="rankBadgeText" class="text-base sm:text-lg font-extrabold text-railRoyal mt-0.5"></p>
           </div>
 
-          <!-- Perforated E-Ticket Divider -->
-          <div class="ticket-perforation my-1"></div>
+          <!-- Perforated Ticket Tear Line -->
+          <div class="ticket-perforation my-2"></div>
 
-          <!-- Score & Accuracy LED Readouts -->
-          <div class="grid grid-cols-2 gap-3">
-            <div class="led-display rounded-xl p-3 text-center">
-              <p class="text-[10px] font-mono text-slate-400 uppercase">FINAL SCORE</p>
-              <p class="text-2xl font-mono font-extrabold text-railAmber mt-0.5 tabular-nums">
-                <span id="finalScoreValue">0.00</span><span class="text-xs text-slate-400">/10</span>
+          <!-- Score & Accuracy Big Highlights -->
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+              <p class="text-xs font-bold text-inkMuted">अंतिम स्कोर (Final Score)</p>
+              <p class="text-2xl sm:text-3xl font-mono font-extrabold text-railRoyal mt-1 tabular-nums">
+                <span id="finalScoreValue">0.00</span><span id="finalTotalMax" class="text-sm text-slate-400 font-bold"> / 10</span>
               </p>
             </div>
-            <div class="led-display rounded-xl p-3 text-center">
-              <p class="text-[10px] font-mono text-slate-400 uppercase">ACCURACY</p>
-              <p id="finalAccuracyValue" class="text-2xl font-mono font-extrabold text-railGreen mt-0.5 tabular-nums">0%</p>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+              <p class="text-xs font-bold text-inkMuted">अचूकता (Accuracy)</p>
+              <p id="finalAccuracyValue" class="text-2xl sm:text-3xl font-mono font-extrabold text-sigGreen mt-1 tabular-nums">
+                0%
+              </p>
             </div>
           </div>
 
-          <!-- Breakdown Row -->
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-railGreen/10 border border-railGreen/35 rounded-xl py-2">
-              <p class="text-[10px] text-green-300 font-bold">✅ बरोबर</p>
-              <p id="correctCountVal" class="text-base font-mono font-extrabold text-railText">0</p>
+          <!-- Breakdown Pills -->
+          <div class="grid grid-cols-3 gap-2.5 text-center">
+            <div class="bg-green-50 border border-green-200 rounded-xl py-2.5 px-2">
+              <p class="text-[11px] font-bold text-sigGreen">✅ बरोबर (+1)</p>
+              <p id="correctCountVal" class="text-lg font-mono font-extrabold text-inkDark">0</p>
             </div>
-            <div class="bg-railRed/10 border border-railRed/35 rounded-xl py-2">
-              <p class="text-[10px] text-red-300 font-bold">❌ चुकीचे</p>
-              <p id="wrongCountVal" class="text-base font-mono font-extrabold text-railText">0</p>
+            <div class="bg-red-50 border border-red-200 rounded-xl py-2.5 px-2">
+              <p class="text-[11px] font-bold text-sigRed">❌ चुकीचे (-0.33)</p>
+              <p id="wrongCountVal" class="text-lg font-mono font-extrabold text-inkDark">0</p>
             </div>
-            <div class="bg-slate-700/25 border border-slate-600/40 rounded-xl py-2">
-              <p class="text-[10px] text-slate-300 font-bold">⏭ Skip</p>
-              <p id="skipCountVal" class="text-base font-mono font-extrabold text-railText">0</p>
+            <div class="bg-slate-100 border border-slate-200 rounded-xl py-2.5 px-2">
+              <p class="text-[11px] font-bold text-inkMuted">⏭️ Skip (0)</p>
+              <p id="skipCountVal" class="text-lg font-mono font-extrabold text-inkDark">0</p>
             </div>
           </div>
 
-          <!-- Group Footer Strip -->
-          <p class="text-center text-[10px] font-mono text-slate-400 pt-1">
-            RRB UPDATES STUDY GROUP • SCREENSHOT &amp; SHARE
-          </p>
+          <!-- Decorative E-Ticket Barcode Strip -->
+          <div class="pt-2 flex flex-col items-center justify-center gap-1.5">
+            <div class="flex items-center gap-[2px] h-7 opacity-75" aria-hidden="true">
+              <span class="w-[2px] h-full bg-slate-800"></span><span class="w-[1px] h-full bg-slate-800"></span>
+              <span class="w-[3px] h-full bg-slate-800"></span><span class="w-[1px] h-full bg-slate-800"></span>
+              <span class="w-[2px] h-full bg-slate-800"></span><span class="w-[4px] h-full bg-slate-800"></span>
+              <span class="w-[1px] h-full bg-slate-800"></span><span class="w-[2px] h-full bg-slate-800"></span>
+              <span class="w-[3px] h-full bg-slate-800"></span><span class="w-[1px] h-full bg-slate-800"></span>
+              <span class="w-[2px] h-full bg-slate-800"></span><span class="w-[1px] h-full bg-slate-800"></span>
+              <span class="w-[4px] h-full bg-slate-800"></span><span class="w-[2px] h-full bg-slate-800"></span>
+              <span class="w-[1px] h-full bg-slate-800"></span><span class="w-[3px] h-full bg-slate-800"></span>
+              <span class="w-[2px] h-full bg-slate-800"></span><span class="w-[1px] h-full bg-slate-800"></span>
+              <span class="w-[3px] h-full bg-slate-800"></span><span class="w-[2px] h-full bg-slate-800"></span>
+              <span class="w-[1px] h-full bg-slate-800"></span><span class="w-[4px] h-full bg-slate-800"></span>
+              <span class="w-[2px] h-full bg-slate-800"></span><span class="w-[1px] h-full bg-slate-800"></span>
+              <span class="w-[3px] h-full bg-slate-800"></span><span class="w-[2px] h-full bg-slate-800"></span>
+            </div>
+            <p class="text-[10px] font-mono text-slate-400 tracking-wider">
+              📸 SCREENSHOT THIS E-TICKET &amp; SHARE IN GROUP
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- Share & Replay Actions -->
-      <div class="space-y-2.5">
+      <!-- Action Buttons Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button
           id="whatsappShareBtn"
           type="button"
-          class="btn-tactile w-full py-3.5 px-5 rounded-xl bg-railGreen hover:bg-green-700 text-white font-extrabold text-sm shadow-lg shadow-green-900/30 flex items-center justify-center gap-2"
+          class="btn-tactile py-3.5 px-5 rounded-xl bg-sigGreen hover:bg-green-700 text-white font-extrabold text-sm shadow-md shadow-green-600/20 flex items-center justify-center gap-2"
         >
-          <span>📤 Share on WhatsApp (RRB Updates)</span>
+          <span>📤 Share Score on WhatsApp</span>
         </button>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <button
-            id="copyScoreBtn"
-            type="button"
-            class="btn-tactile py-3 px-4 rounded-xl bg-railCard hover:bg-[#192E4C] text-railText font-bold text-xs border border-railBorder flex items-center justify-center gap-1.5"
-          >
-            <span>📋 Copy Score</span>
-          </button>
+        <button
+          id="copyScoreBtn"
+          type="button"
+          class="btn-tactile py-3.5 px-5 rounded-xl bg-white hover:bg-slate-50 text-railRoyal font-extrabold text-sm border-2 border-slate-200 shadow-sm flex items-center justify-center gap-2"
+        >
+          <span>📋 Copy Score Message</span>
+        </button>
 
-          <button
-            id="playAgainBtn"
-            type="button"
-            class="btn-tactile py-3 px-4 rounded-xl bg-railSaffron hover:bg-orange-500 text-white font-extrabold text-xs flex items-center justify-center gap-1.5"
-          >
-            <span>🔄 Play Again</span>
-          </button>
-        </div>
+        <button
+          id="nextLevelBtn"
+          type="button"
+          class="btn-tactile py-3.5 px-5 rounded-xl bg-railSaffron hover:bg-orange-600 text-white font-extrabold text-sm shadow-md shadow-orange-500/20 flex items-center justify-center gap-2"
+        >
+          <span>🚆 Play Next Level</span>
+        </button>
+
+        <button
+          id="resultHomeBtn"
+          type="button"
+          class="btn-tactile py-3.5 px-5 rounded-xl bg-railRoyal hover:bg-railBlue text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2"
+        >
+          <span>🏠 Home / All Levels</span>
+        </button>
       </div>
 
-      <!-- Collapsible Answer Review -->
-      <div class="bg-railCard rounded-2xl border border-railBorder overflow-hidden">
+      <!-- Collapsible Full Answer Review -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <button
           id="toggleReviewBtn"
           type="button"
-          class="w-full px-4 py-3.5 flex items-center justify-between text-left text-xs font-bold text-railText hover:bg-[#172B47] transition"
+          class="w-full px-5 py-4 flex items-center justify-between text-left font-extrabold text-sm text-railRoyal hover:bg-slate-50 transition"
         >
           <span class="flex items-center gap-2">
             <span>📖</span>
-            <span>सर्व उत्तरे तपासा (Review Answers)</span>
+            <span>Full Answer Review (सर्व उत्तरे व स्पष्टीकरण पहा)</span>
           </span>
-          <span id="reviewChevron" class="text-railAmber transition-transform duration-200">▼</span>
+          <span id="reviewChevron" class="text-slate-400 transition-transform duration-200">▼</span>
         </button>
-        <div id="reviewListContainer" class="hidden border-t border-railBorder divide-y divide-railBorder/60">
-          <!-- Populated via JS -->
+        <div id="reviewListContainer" class="hidden border-t border-slate-200 divide-y divide-slate-100 max-h-[480px] overflow-y-auto custom-scroll">
+          <!-- Populated dynamically via JS -->
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Custom Non-Blocking Toast Message -->
+  <!-- =========================================================
+       MANDATORY FOOTER CREDIT (VISIBLE ON ALL SCREENS)
+       ========================================================= -->
+  <footer class="mt-auto bg-white border-t border-slate-200 py-4 px-4">
+    <div class="max-w-[860px] mx-auto text-center">
+      <p class="text-xs sm:text-sm font-bold text-inkMuted">
+        Game Developed by <span class="text-railRoyal font-extrabold">Er. Onkar Dhuri</span> | All Copyrights Reserved © 2026
+      </p>
+    </div>
+  </footer>
+
+  <!-- Custom Non-Blocking Exit Confirmation Modal (No confirm() used) -->
+  <div id="exitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full p-5 space-y-4 animate-fade-up">
+      <div class="space-y-1">
+        <h3 class="text-base font-extrabold text-inkDark">प्रवास थांबवायचा का? (Exit Quiz)</h3>
+        <p class="text-xs text-inkMuted leading-relaxed">
+          तुम्ही होम स्क्रीनवर गेल्यास या लेव्हलचा सध्याचा स्कोर सेव्ह होणार नाही.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5">
+        <button id="cancelExitBtn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-inkDark">
+          सुरू ठेवा (Cancel)
+        </button>
+        <button id="confirmExitBtn" type="button" class="btn-tactile px-4 py-2 rounded-xl bg-sigRed hover:bg-red-700 text-xs font-bold text-white">
+          हो, बाहेर पडा (Exit)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Notification (No alert() used) -->
   <div
     id="toastBox"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4 w-[90%] max-w-sm"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4 w-[90%] max-w-sm"
   >
-    <div class="bg-[#0D1C31] text-railText text-xs font-bold px-4 py-3 rounded-xl shadow-2xl border border-railAmber/60 text-center">
+    <div class="bg-inkDark text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-center">
       <span id="toastMessage"></span>
     </div>
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: REALISTIC RAILWAY AUDIO ENGINE & QUIZ LOGIC
+       COMPLETE JAVASCRIPT: 40 REAL PYQs + SOUND ENGINE + LOGIC
        ========================================================= -->
   <script>
     /**
-     * 10 Authentic RRB NTPC PYQ Questions (Marathi + Key English Terms)
-     * Covers: Indian Railways GK, Science, Polity, History, Geography, Math/Reasoning
+     * ============================================================
+     * 40 AUTHENTIC RRB NTPC CBT-1 / CBT-2 PYQ QUESTIONS
+     * Distribution: 14 Easy | 14 Medium | 12 Hard (Total = 40)
+     * Bilingual Maharashtra RRB Style (Marathi + Key English Terms)
+     * ============================================================
      */
-    const QUESTIONS = [
+    const QUESTION_BANK = [
+      // ==================== EASY (14 QUESTIONS) ====================
       {
-        category: "Indian Railways GK",
-        q: "भारतातील सर्वात लांब रेल्वे प्लॅटफॉर्म (Longest Railway Platform) कोणत्या स्टेशनवर आहे?",
-        options: [
-          "गोरखपूर जंक्शन (Gorakhpur)",
-          "हुबळी जंक्शन (Hubballi - SSS)",
-          "कोल्लम जंक्शन (Kollam)",
-          "खडकपूर जंक्शन (Kharagpur)"
-        ],
+        id: 1, difficulty: "Easy", category: "Railways",
+        q: "भारतातील पहिली प्रवासी रेल्वे कोणत्या वर्षी धावली? (First passenger train in India)",
+        options: ["1848", "1853", "1857", "1862"],
         correct: 1,
-        explanation: "कर्नाटकमधील श्री सिद्धारूढा स्वामीजी हुबळी (Hubballi) स्टेशनवर जगातील सर्वात लांब (1,507 मीटर) रेल्वे प्लॅटफॉर्म आहे."
+        explanation: "१६ एप्रिल १८५३ रोजी बोरीबंदर (मुंबई) ते ठाणे दरम्यान ३४ किमी अंतरावर भारतातील पहिली रेल्वे धावली."
       },
       {
-        category: "General Science",
-        q: "रक्त गोठण्यासाठी (Blood Clotting) कोणते जीवनसत्व (Vitamin) आवश्यक असते?",
-        options: [
-          "Vitamin A",
-          "Vitamin C",
-          "Vitamin D",
-          "Vitamin K"
-        ],
+        id: 2, difficulty: "Easy", category: "Science",
+        q: "रक्त गोठण्यासाठी कोणते जीवनसत्व आवश्यक असते? (Vitamin essential for Blood Clotting)",
+        options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"],
         correct: 3,
         explanation: "Vitamin K (फायलोक्विनोन) रक्तातील प्रोथ्रॉम्बिन तयार करून रक्त गोठण्यास मदत करते."
       },
       {
-        category: "Indian Polity",
-        q: "भारतीय राज्यघटनेच्या कोणत्या कलमात 'अस्पृश्यता निवारण' (Abolition of Untouchability) दिले आहे?",
-        options: [
-          "कलम 14 (Article 14)",
-          "कलम 17 (Article 17)",
-          "कलम 21 (Article 21)",
-          "कलम 32 (Article 32)"
-        ],
+        id: 3, difficulty: "Easy", category: "Science",
+        q: "मानवी शरीरातील सर्वात मोठी ग्रंथी कोणती आहे? (Largest Gland in Human Body)",
+        options: ["स्वादुपिंड (Pancreas)", "यकृत (Liver)", "थायरॉईड (Thyroid)", "पियुषिका (Pituitary)"],
         correct: 1,
-        explanation: "भारतीय राज्यघटनेचे कलम 17 अस्पृश्यता पूर्णपणे नष्ट करून ती दंडनीय गुन्हा ठरवते."
+        explanation: "यकृत (Liver) ही मानवी शरीरातील सर्वात मोठी ग्रंथी असून ती पित्तरस (Bile) तयार करते."
       },
       {
-        category: "Indian Geography",
-        q: "भारतातील सर्वात मोठे नदीवरील बेट (Largest River Island) कोणते आहे?",
-        options: [
-          "श्रीरंगम (Srirangam)",
-          "माजुली (Majuli)",
-          "उमानंदा (Umananda)",
-          "भवानी बेट (Bhavani)"
-        ],
-        correct: 1,
-        explanation: "आसाममधील ब्रह्मपुत्रा नदीवरील 'माजुली' हे जगातील सर्वात मोठे नदीवरील बेट आहे."
+        id: 4, difficulty: "Easy", category: "Polity",
+        q: "भारतीय राज्यघटनेचे शिल्पकार कोणाला म्हणतात? (Father of Indian Constitution)",
+        options: ["डॉ. राजेंद्र प्रसाद", "पंडित जवाहरलाल नेहरू", "डॉ. बाबासाहेब आंबेडकर", "सरदार वल्लभभाई पटेल"],
+        correct: 2,
+        explanation: "मसुदा समितीचे (Drafting Committee) अध्यक्ष डॉ. बाबासाहेब आंबेडकर यांना भारतीय राज्यघटनेचे शिल्पकार म्हणतात."
       },
       {
-        category: "Indian History",
-        q: "भारतातील पहिली जनगणना (First Census - 1872) कोणाच्या कार्यकाळात झाली?",
-        options: [
-          "लॉर्ड डलहौसी (Lord Dalhousie)",
-          "लॉर्ड मेयो (Lord Mayo)",
-          "लॉर्ड रिपन (Lord Ripon)",
-          "लॉर्ड कर्झन (Lord Curzon)"
-        ],
+        id: 5, difficulty: "Easy", category: "GK",
+        q: "भारतातील सर्वात मोठे नदीवरील बेट कोणते आहे? (Largest River Island in India)",
+        options: ["श्रीरंगम (Srirangam)", "माजुली (Majuli)", "उमानंदा (Umananda)", "भवानी बेट (Bhavani)"],
         correct: 1,
-        explanation: "१८७२ मध्ये लॉर्ड मेयोच्या काळात पहिली जनगणना झाली, तर नियमित जनगणना १८८१ मध्ये लॉर्ड रिपनने सुरू केली."
+        explanation: "आसाममधील ब्रह्मपुत्रा नदीवरील 'माजुली' हे भारत व जगातील सर्वात मोठे नदीवरील बेट आहे."
       },
       {
-        category: "General Science",
-        q: "'धोब्याचा सोडा' (Washing Soda) याचे अचूक रासायनिक सूत्र (Chemical Formula) काय आहे?",
-        options: [
-          "NaHCO₃",
-          "Na₂CO₃ · 10H₂O",
-          "CaOCl₂",
-          "NaOH"
-        ],
+        id: 6, difficulty: "Easy", category: "Science",
+        q: "सामान्य तापमानाला कोणता धातू द्रव अवस्थेत असतो? (Metal liquid at Room Temperature)",
+        options: ["सोडियम (Sodium)", "पारा (Mercury)", "तांबे (Copper)", "अ‍ॅल्युमिनियम (Aluminium)"],
         correct: 1,
-        explanation: "Na₂CO₃·10H₂O म्हणजे सोडियम कार्बोनेट डेकाहायड्रेट (Washing Soda)."
+        explanation: "पारा (Mercury - Hg) हा एकमेव धातू आहे जो सामान्य तापमानाला द्रव अवस्थेत असतो."
       },
       {
-        category: "Indian Railways GK",
-        q: "भारतातील पहिली प्रवासी रेल्वे (First Passenger Train) १६ एप्रिल १८५३ रोजी कोणत्या दोन स्थानकांदरम्यान धावली?",
-        options: [
-          "मुंबई ते पुणे",
-          "बोरीबंदर (मुंबई) ते ठाणे",
-          "हावडा ते हुगळी",
-          "चेन्नई ते अरक्कोणम"
-        ],
-        correct: 1,
-        explanation: "१६ एप्रिल १८५३ रोजी बोरीबंदर (आजचे CSMT मुंबई) ते ठाणे दरम्यान ३४ किमी अंतरावर पहिली रेल्वे धावली."
+        id: 7, difficulty: "Easy", category: "Railways",
+        q: "भारतातील कोणत्या राज्यात सर्वात मोठे रेल्वे नेटवर्क आहे? (Longest Railway Network State)",
+        options: ["महाराष्ट्र", "राजस्थान", "उत्तर प्रदेश", "मध्य प्रदेश"],
+        correct: 2,
+        explanation: "उत्तर प्रदेश राज्यात भारतातील सर्वाधिक लांबीचे रेल्वे जाळे आहे."
       },
       {
-        category: "Basic Math (NTPC)",
-        q: "एक ट्रेन 72 km/hr वेगाने धावत आहे. तिचा वेग मीटर प्रति सेकंद (m/s) मध्ये किती असेल?",
-        options: [
-          "15 m/s",
-          "18 m/s",
-          "20 m/s",
-          "25 m/s"
-        ],
+        id: 8, difficulty: "Easy", category: "Science",
+        q: "ध्वनीची तीव्रता मोजण्याचे एकक कोणते? (SI/Standard Unit of Loudness of Sound)",
+        options: ["हर्ट्झ (Hertz)", "डेसिबल (Decibel)", "वॅट (Watt)", "ज्यूल (Joule)"],
+        correct: 1,
+        explanation: "ध्वनीची तीव्रता डेसिबल (dB) मध्ये मोजतात, तर वारंवारता (Frequency) हर्ट्झ (Hz) मध्ये मोजतात."
+      },
+      {
+        id: 9, difficulty: "Easy", category: "GK",
+        q: "भारताचा राष्ट्रीय जलचर प्राणी कोणता आहे? (National Aquatic Animal of India)",
+        options: ["मगर (Crocodile)", "गंगा नदीतील डॉल्फिन (Ganges River Dolphin)", "निळा देवमासा (Blue Whale)", "कासव (Olive Ridley Turtle)"],
+        correct: 1,
+        explanation: "गंगा नदीतील डॉल्फिनला २००९ मध्ये भारताचा राष्ट्रीय जलचर प्राणी घोषित करण्यात आले."
+      },
+      {
+        id: 10, difficulty: "Easy", category: "Maths",
+        q: "250 चे 20% किती होतात? (What is 20% of 250?)",
+        options: ["40", "45", "50", "60"],
+        correct: 2,
+        explanation: "(250 × 20) / 100 = 50."
+      },
+      {
+        id: 11, difficulty: "Easy", category: "Reasoning",
+        q: "जर TRAIN = 5 आणि EXPRESS = 7 असेल, तर RAILWAY = किती?",
+        options: ["6", "7", "8", "9"],
+        correct: 1,
+        explanation: "प्रत्येक शब्दातील एकूण अक्षरांची संख्या दिली आहे—RAILWAY मध्ये एकूण 7 अक्षरे आहेत."
+      },
+      {
+        id: 12, difficulty: "Easy", category: "Science",
+        q: "मानवी शरीरात रक्त शुद्ध करण्याचे काम कोणता अवयव करतो? (Organ that purifies blood)",
+        options: ["हृदय (Heart)", "मूत्रपिंड (Kidney)", "जठर (Stomach)", "फुफ्फुसे (Lungs)"],
+        correct: 1,
+        explanation: "मूत्रपिंड (Kidney) रक्तातील युरिया व अशुद्ध घटक गाळून रक्त शुद्ध करते."
+      },
+      {
+        id: 13, difficulty: "Easy", category: "GK",
+        q: "सूर्यमालेतील सर्वात मोठा ग्रह कोणता आहे? (Largest Planet in Solar System)",
+        options: ["शनी (Saturn)", "गुरू (Jupiter)", "मंगळ (Mars)", "नेपच्यून (Neptune)"],
+        correct: 1,
+        explanation: "गुरू (Jupiter) हा आपल्या सूर्यमालेतील आकाराने व वस्तुमानाने सर्वात मोठा ग्रह आहे."
+      },
+      {
+        id: 14, difficulty: "Easy", category: "Maths",
+        q: "एक ट्रेन 72 km/hr वेगाने धावत आहे. तिचा वेग m/s मध्ये किती असेल? (Speed in m/s)",
+        options: ["15 m/s", "18 m/s", "20 m/s", "24 m/s"],
         correct: 2,
         explanation: "km/hr चे m/s मध्ये रूपांतर करण्यासाठी 5/18 ने गुणतात: 72 × (5/18) = 20 m/s."
       },
+
+      // ==================== MEDIUM (14 QUESTIONS) ====================
       {
-        category: "General Science",
-        q: "ध्वनीची तीव्रता (Loudness of Sound) मोजण्याचे प्रमाणित एकक (Unit) कोणते आहे?",
-        options: [
-          "हर्ट्झ (Hertz)",
-          "डेसिबल (Decibel)",
-          "वॅट (Watt)",
-          "ओहम (Ohm)"
-        ],
+        id: 15, difficulty: "Medium", category: "Railways",
+        q: "जगातील व भारतातील सर्वात लांब रेल्वे प्लॅटफॉर्म कोठे आहे? (Longest Railway Platform)",
+        options: ["गोरखपूर जंक्शन", "हुबळी जंक्शन (Hubballi - SSS)", "खडकपूर जंक्शन", "कोल्लम जंक्शन"],
         correct: 1,
-        explanation: "ध्वनीची तीव्रता डेसिबल (dB) मध्ये मोजली जाते, तर वारंवारता (Frequency) हर्ट्झ (Hz) मध्ये मोजली जाते."
+        explanation: "कर्नाटकमधील श्री सिद्धारूढा स्वामीजी हुबळी (Hubballi) स्टेशनवर 1,507 मीटर लांबीचा सर्वात मोठा प्लॅटफॉर्म आहे."
       },
       {
-        category: "Reasoning (NTPC)",
-        q: "जर TRAIN = 5 आणि EXPRESS = 7 असेल, तर RAILWAY = किती?",
-        options: [
-          "6",
-          "7",
-          "8",
-          "9"
-        ],
+        id: 16, difficulty: "Medium", category: "Polity",
+        q: "भारतीय राज्यघटनेच्या कोणत्या कलमात 'अस्पृश्यता निवारण' दिले आहे? (Abolition of Untouchability)",
+        options: ["कलम 14 (Article 14)", "कलम 17 (Article 17)", "कलम 19 (Article 19)", "कलम 21 (Article 21)"],
         correct: 1,
-        explanation: "प्रत्येक शब्दातील एकूण अक्षरांची संख्या दिली आहे—RAILWAY या शब्दात एकूण 7 अक्षरे आहेत."
+        explanation: "कलम 17 नुसार अस्पृश्यता पूर्णपणे नष्ट करण्यात आली असून तिचे आचरण हा दंडनीय गुन्हा आहे."
+      },
+      {
+        id: 17, difficulty: "Medium", category: "Science",
+        q: "'धोब्याचा सोडा' याचे रासायनिक सूत्र काय आहे? (Chemical Formula of Washing Soda)",
+        options: ["NaHCO₃", "Na₂CO₃ · 10H₂O", "CaOCl₂", "NaOH"],
+        correct: 1,
+        explanation: "Na₂CO₃·10H₂O (सोडियम कार्बोनेट डेकाहायड्रेट) हे धोब्याच्या सोड्याचे रासायनिक सूत्र आहे."
+      },
+      {
+        id: 18, difficulty: "Medium", category: "GK",
+        q: "भारतातील पहिली जनगणना (1872) कोणाच्या कार्यकाळात झाली? (First Census of India)",
+        options: ["लॉर्ड डलहौसी", "लॉर्ड मेयो (Lord Mayo)", "लॉर्ड रिपन", "लॉर्ड कर्झन"],
+        correct: 1,
+        explanation: "१८७२ मध्ये लॉर्ड मेयोच्या काळात पहिली जनगणना झाली, तर १८८१ मध्ये लॉर्ड रिपनच्या काळात नियमित जनगणना सुरू झाली."
+      },
+      {
+        id: 19, difficulty: "Medium", category: "Polity",
+        q: "लोकसभेच्या पहिल्या महिला सभापती कोण होत्या? (First Female Lok Sabha Speaker)",
+        options: ["सुमित्रा महाजन", "सुषमा स्वराज", "मीरा कुमार", "सरोजिनी नायडू"],
+        correct: 2,
+        explanation: "मीरा कुमार या २००९ ते २०१४ या कालावधीत लोकसभेच्या पहिल्या महिला सभापती होत्या."
+      },
+      {
+        id: 20, difficulty: "Medium", category: "Railways",
+        q: "भारतातील पहिली 'वंदे भारत एक्सप्रेस' कोणत्या दोन शहरांदरम्यान धावली? (First Vande Bharat Express)",
+        options: ["मुंबई ते अहमदाबाद", "नवी दिल्ली ते वाराणसी", "चेन्नई ते म्हैसूर", "नवी दिल्ली ते कटरा"],
+        correct: 1,
+        explanation: "१५ फेब्रुवारी २०१९ रोजी नवी दिल्ली ते वाराणसी दरम्यान भारतातील पहिली वंदे भारत एक्सप्रेस धावली."
+      },
+      {
+        id: 21, difficulty: "Medium", category: "Science",
+        q: "कोणत्या उपकरणामुळे हवेचा दाब मोजला जातो? (Instrument to measure Atmospheric Pressure)",
+        options: ["हायग्रोमीटर (Hygrometer)", "बॅरोमीटर (Barometer)", "अ‍ॅनिमोमीटर (Anemometer)", "लॅक्टोमीटर (Lactometer)"],
+        correct: 1,
+        explanation: "बॅरोमीटर (Barometer) चा वापर वातावरणातील हवेचा दाब मोजण्यासाठी केला जातो."
+      },
+      {
+        id: 22, difficulty: "Medium", category: "GK",
+        q: "मध्य रेल्वेचे (Central Railway) मुख्यालय कोठे आहे? (Headquarters of Central Railway)",
+        options: ["पुणे", "नागपूर", "मुंबई (CSMT)", "भुसावळ"],
+        correct: 2,
+        explanation: "मध्य रेल्वेचे (Central Railway) मुख्यालय छत्रपती शिवाजी महाराज टर्मिनस (CSMT), मुंबई येथे आहे."
+      },
+      {
+        id: 23, difficulty: "Medium", category: "Maths",
+        q: "एका वस्तूची खरेदी किंमत ₹800 असून ती ₹920 ला विकली, तर शेकडा नफा किती? (Profit %)",
+        options: ["12%", "15%", "18%", "20%"],
+        correct: 1,
+        explanation: "नफा = 920 - 800 = ₹120. शेकडा नफा = (120 / 800) × 100 = 15%."
+      },
+      {
+        id: 24, difficulty: "Medium", category: "Reasoning",
+        q: "मालिका पूर्ण करा (Complete the Number Series): 3, 7, 15, 31, ?",
+        options: ["55", "61", "63", "65"],
+        correct: 2,
+        explanation: "प्रत्येक संख्येला ×2 + 1 केले आहे: (31 × 2) + 1 = 63."
+      },
+      {
+        id: 25, difficulty: "Medium", category: "Science",
+        q: "मानवी रक्ताचा सरासरी pH किती असतो? (Average pH of Human Blood)",
+        options: ["6.4", "7.0", "7.4", "8.2"],
+        correct: 2,
+        explanation: "मानवी रक्त किंचित अल्कधर्मी (Basic) असते आणि त्याचा pH 7.35 ते 7.45 (सरासरी 7.4) असतो."
+      },
+      {
+        id: 26, difficulty: "Medium", category: "GK",
+        q: "'चिल्का सरोवर' भारतातील कोणत्या राज्यात आहे? (Chilika Lake is located in)",
+        options: ["आंध्र प्रदेश", "ओडिशा (Odisha)", "तामिळनाडू", "केरळ"],
+        correct: 1,
+        explanation: "ओडिशा राज्यातील चिल्का हे भारतातील सर्वात मोठे खाऱ्या पाण्याचे सरोवर (Lagoon) आहे."
+      },
+      {
+        id: 27, difficulty: "Medium", category: "Polity",
+        q: "भारताच्या राष्ट्रपती पदासाठी किमान वयोमर्यादा किती वर्षे आहे? (Minimum age for President)",
+        options: ["25 वर्षे", "30 वर्षे", "35 वर्षे", "40 वर्षे"],
+        correct: 2,
+        explanation: "राज्यघटनेच्या कलम 58 नुसार भारताच्या राष्ट्रपती पदासाठी किमान वय 35 वर्षे पूर्ण असावे लागते."
+      },
+      {
+        id: 28, difficulty: "Medium", category: "Maths",
+        q: "A एक काम 12 दिवसांत आणि B तेच काम 24 दिवसांत करतो. दोघे मिळून ते काम किती दिवसांत करतील?",
+        options: ["6 दिवस", "8 दिवस", "9 दिवस", "10 दिवस"],
+        correct: 1,
+        explanation: "एकत्रित वेळ = (12 × 24) / (12 + 24) = 288 / 36 = 8 दिवस."
+      },
+
+      // ==================== HARD (12 QUESTIONS) ====================
+      {
+        id: 29, difficulty: "Hard", category: "Railways",
+        q: "भारतामध्ये रेल्वेचे राष्ट्रीयीकरण कोणत्या वर्षी करण्यात आले? (Nationalization of Indian Railways)",
+        options: ["1947", "1950", "1951", "1956"],
+        correct: 2,
+        explanation: "भारतातील रेल्वेचे राष्ट्रीयीकरण १९५१ मध्ये करण्यात आले (१९५० मध्ये प्रक्रिया सुरू झाली व १९५१ मध्ये पूर्ण)."
+      },
+      {
+        id: 30, difficulty: "Hard", category: "Polity",
+        q: "राज्यघटनेतील कोणत्या घटनादुरुस्तीला 'मिनी कॉन्स्टिट्यूशन' म्हणतात? (Mini Constitution Amendment)",
+        options: ["42 वी घटनादुरुस्ती (1976)", "44 वी घटनादुरुस्ती (1978)", "73 वी घटनादुरुस्ती (1992)", "86 वी घटनादुरुस्ती (2002)"],
+        correct: 0,
+        explanation: "१९७६ च्या ४२ व्या घटनादुरुस्तीने राज्यघटनेत मोठ्या प्रमाणात बदल केले, म्हणून तिला 'Mini Constitution' म्हणतात."
+      },
+      {
+        id: 31, difficulty: "Hard", category: "Science",
+        q: "कोणत्या किरणांमुळे ओझोन थराचा ऱ्हास मुख्यतः होतो? (Main gas responsible for Ozone Depletion)",
+        options: ["कार्बन डायऑक्साइड (CO₂)", "क्लोरोफ्लुरोकार्बन्स (CFCs)", "मिथेन (CH₄)", "नायट्रोजन (N₂)"],
+        correct: 1,
+        explanation: "रेफ्रिजरेटर व एसीमधून निघणारे क्लोरोफ्लुरोकार्बन्स (CFCs) स्थितांबरातील ओझोन (O₃) थराचा ऱ्हास करतात."
+      },
+      {
+        id: 32, difficulty: "Hard", category: "GK",
+        q: "जालियनवाला बाग हत्याकांडाच्या चौकशीसाठी ब्रिटिशांनी कोणते कमिशन नेमले होते?",
+        options: ["सायमन कमिशन", "हंटर कमिशन (Hunter Commission)", "क्रिप्स मिशन", "कॅबिनेट मिशन"],
+        correct: 1,
+        explanation: "१३ एप्रिल १९१९ च्या जालियनवाला बाग हत्याकांडाच्या चौकशीसाठी लॉर्ड हंटर यांच्या अध्यक्षतेखाली हंटर कमिशन नेमले होते."
+      },
+      {
+        id: 33, difficulty: "Hard", category: "Railways",
+        q: "रेल्वे बजेट आणि सर्वसाधारण बजेट (Union Budget) कोणत्या समितीच्या शिफारशीने १९२४ मध्ये वेगळे केले होते?",
+        options: ["अ‍ॅकवर्थ समिती (Acworth Committee)", "विवेक देबरॉय समिती", "काकोडकर समिती", "रंगराजन समिती"],
+        correct: 0,
+        explanation: "१९२१ च्या अ‍ॅकवर्थ समितीच्या शिफारशीनुसार १९२४ पासून रेल्वे बजेट वेगळे मांडले गेले (२०१७ मध्ये ते पुन्हा विलीन झाले)."
+      },
+      {
+        id: 34, difficulty: "Hard", category: "Polity",
+        q: "भारतीय राज्यघटनेतील 'वित्त आयोग' (Finance Commission) कोणत्या कलमाशी संबंधित आहे?",
+        options: ["कलम 266", "कलम 280", "कलम 315", "कलम 324"],
+        correct: 1,
+        explanation: "कलम 280 नुसार राष्ट्रपती दर ५ वर्षांनी केंद्र व राज्यांमध्ये कर वाटपासाठी वित्त आयोगाची नेमणूक करतात."
+      },
+      {
+        id: 35, difficulty: "Hard", category: "Science",
+        q: "पेशीचे 'ऊर्जा केंद्र' (Powerhouse of the Cell) म्हणून कशाला ओळखले जाते?",
+        options: ["रायबोसोम (Ribosome)", "मायटोकॉन्ड्रिया (Mitochondria)", "लायसोसोम (Lysosome)", "गॉल्गी बॉडी (Golgi Body)"],
+        correct: 1,
+        explanation: "मायटोकॉन्ड्रियामध्ये ATP च्या स्वरूपात ऊर्जा तयार होते, म्हणून त्याला पेशीचे ऊर्जा केंद्र म्हणतात."
+      },
+      {
+        id: 36, difficulty: "Hard", category: "Maths",
+        q: "150 मीटर लांबीची ट्रेन 54 km/hr वेगाने एका खांबाला किती सेकंदात ओलांडेल?",
+        options: ["8 सेकंद", "10 सेकंद", "12 सेकंद", "15 सेकंद"],
+        correct: 1,
+        explanation: "वेग = 54 × (5/18) = 15 m/s. वेळ = अंतर / वेग = 150 / 15 = 10 सेकंद."
+      },
+      {
+        id: 37, difficulty: "Hard", category: "Reasoning",
+        q: "एका सांकेतिक भाषेत CAT = 24 आणि DOG = 26 असेल, तर RAIL = किती? (A=1, B=2...)",
+        options: ["38", "40", "42", "44"],
+        correct: 1,
+        explanation: "अक्षरांच्या स्थानांची बेरीज: R(18) + A(1) + I(9) + L(12) = 40."
+      },
+      {
+        id: 38, difficulty: "Hard", category: "GK",
+        q: "'काझीरंगा राष्ट्रीय उद्यान' (आसाम) प्रामुख्याने कोणत्या प्राण्यासाठी प्रसिद्ध आहे?",
+        options: ["बंगाल वाघ", "एकशिंगी गेंडा (One-Horned Rhinoceros)", "आशियाई सिंह", "हिम बिबट्या"],
+        correct: 1,
+        explanation: "युनेस्को जागतिक वारसा स्थळ असलेले काझीरंगा उद्यान एकशिंगी गेंड्यासाठी जगप्रसिद्ध आहे."
+      },
+      {
+        id: 39, difficulty: "Hard", category: "Maths",
+        q: "₹5,000 मुद्दलावर द.सा.द.शे. 10% दराने 2 वर्षांचे चक्रवाढ व्याज (Compound Interest) किती होईल?",
+        options: ["₹1,000", "₹1,050", "₹1,100", "₹1,200"],
+        correct: 1,
+        explanation: "रास = 5000 × (1.1)² = ₹6,050. चक्रवाढ व्याज = 6050 - 5000 = ₹1,050."
+      },
+      {
+        id: 40, difficulty: "Hard", category: "Science",
+        q: "मानवी डोळ्याच्या कोणत्या भागावर वस्तूची प्रतिमा तयार होते? (Part of Eye where image is formed)",
+        options: ["कॉर्निया (Cornea)", "आयरीस (Iris)", "दृष्टीपटल (Retina)", "बाहुली (Pupil)"],
+        correct: 2,
+        explanation: "मानवी डोळ्यातील दृष्टीपटलावर (Retina) वस्तूची खरी व उलट प्रतिमा तयार होते."
       }
     ];
 
     /**
-     * Game Configuration & State
+     * ============================================================
+     * 5 PLAYABLE LEVELS / EXPRESS MODES
+     * ============================================================
      */
-    const QUESTION_TIME = 20;
+    const LEVELS = [
+      {
+        id: "level1",
+        badge: "LEVEL 1",
+        name: "Passenger Express",
+        marathiTag: "सोपे प्रश्न (Easy)",
+        difficultyLabel: "Easy",
+        count: 10,
+        timePerQ: 25,
+        badgeClass: "bg-green-50 text-sigGreen border-green-200",
+        accentBorder: "hover:border-sigGreen",
+        icon: "🚃",
+        desc: "बेसिक तयारी पक्की करण्यासाठी 10 सोपे PYQ प्रश्न."
+      },
+      {
+        id: "level2",
+        badge: "LEVEL 2",
+        name: "Superfast Express",
+        marathiTag: "मध्यम प्रश्न (Medium)",
+        difficultyLabel: "Medium",
+        count: 10,
+        timePerQ: 20,
+        badgeClass: "bg-amber-50 text-sigAmber border-amber-200",
+        accentBorder: "hover:border-sigAmber",
+        icon: "🚆",
+        desc: "परीक्षेत वारंवार येणारे 10 मध्यम काठिण्य पातळीचे प्रश्न."
+      },
+      {
+        id: "level3",
+        badge: "LEVEL 3",
+        name: "Rajdhani Express",
+        marathiTag: "कठीण प्रश्न (Hard)",
+        difficultyLabel: "Hard",
+        count: 10,
+        timePerQ: 20,
+        badgeClass: "bg-red-50 text-sigRed border-red-200",
+        accentBorder: "hover:border-sigRed",
+        icon: "🚄",
+        desc: "मेरिटमध्ये येण्यासाठी 10 कठीण व सिलेक्शन ठरवणारे प्रश्न."
+      },
+      {
+        id: "level4",
+        badge: "LEVEL 4",
+        name: "Vande Bharat Mixed",
+        marathiTag: "मिक्स पॅटर्न (Mixed)",
+        difficultyLabel: "Mixed",
+        count: 10,
+        timePerQ: 18,
+        badgeClass: "bg-blue-50 text-railBlue border-blue-200",
+        accentBorder: "hover:border-railBlue",
+        icon: "⚡",
+        desc: "Easy + Medium + Hard यांचा वेगवान 18 सेकंदांचा मिक्स सराव."
+      },
+      {
+        id: "mega40",
+        badge: "MEGA MARATHON",
+        name: "All 40 PYQ Mixed Express",
+        marathiTag: "सर्व 40 मिक्स प्रश्न",
+        difficultyLabel: "40 Mixed",
+        count: 40,
+        timePerQ: 20,
+        badgeClass: "bg-orange-50 text-railSaffron border-orange-200",
+        accentBorder: "hover:border-railSaffron",
+        icon: "🏆",
+        desc: "संपूर्ण 40 Easy, Medium व Hard प्रश्नांचा रियल CBT मॉक अनुभव!",
+        fullWidth: true
+      }
+    ];
+
+    /**
+     * ============================================================
+     * GAME STATE & LOCALSTORAGE HELPERS
+     * ============================================================
+     */
+    const STORAGE_NAME_KEY = "rrb_ntpc_express_player_name";
+    const STORAGE_BEST_KEY = "rrb_ntpc_express_best_scores";
+
     const POSITIVE_MARK = 1;
     const NEGATIVE_MARK = 1 / 3;
 
     const state = {
       playerName: "",
+      currentLevel: null,
+      questions: [],
       currentIndex: 0,
       score: 0,
       correctCount: 0,
       wrongCount: 0,
       skipCount: 0,
-      timeLeft: QUESTION_TIME,
+      timeLeft: 20,
       timerInterval: null,
+      autoNextTimeout: null,
       isAnswered: false,
       soundEnabled: true,
+      autoAdvance: false,
       history: []
     };
 
@@ -803,30 +1148,35 @@
      * DOM Element References
      */
     const el = {
+      navHomeBtn: document.getElementById("navHomeBtn"),
       soundToggleBtn: document.getElementById("soundToggleBtn"),
       soundIcon: document.getElementById("soundIcon"),
       soundLabel: document.getElementById("soundLabel"),
 
+      trackModeLabel: document.getElementById("trackModeLabel"),
       stationProgressLabel: document.getElementById("stationProgressLabel"),
       trainGroup: document.getElementById("trainGroup"),
       sigGreen: document.getElementById("sigGreen"),
-      sigYellow: document.getElementById("sigYellow"),
+      sigAmber: document.getElementById("sigAmber"),
       sigRed: document.getElementById("sigRed"),
 
-      startScreen: document.getElementById("startScreen"),
+      homeScreen: document.getElementById("homeScreen"),
       playerNameInput: document.getElementById("playerNameInput"),
       nameErrorMsg: document.getElementById("nameErrorMsg"),
-      startGameBtn: document.getElementById("startGameBtn"),
       testHornBtn: document.getElementById("testHornBtn"),
+      autoAdvanceToggle: document.getElementById("autoAdvanceToggle"),
+      levelsGrid: document.getElementById("levelsGrid"),
 
       quizScreen: document.getElementById("quizScreen"),
       questionCounter: document.getElementById("questionCounter"),
+      difficultyBadge: document.getElementById("difficultyBadge"),
+      categoryBadge: document.getElementById("categoryBadge"),
+      mobileCategoryLabel: document.getElementById("mobileCategoryLabel"),
       liveScore: document.getElementById("liveScore"),
-      timerBadge: document.getElementById("timerBadge"),
+      timerPill: document.getElementById("timerPill"),
       timerText: document.getElementById("timerText"),
       timerBar: document.getElementById("timerBar"),
       questionCard: document.getElementById("questionCard"),
-      categoryTag: document.getElementById("categoryTag"),
       questionStatusTag: document.getElementById("questionStatusTag"),
       questionText: document.getElementById("questionText"),
       optionsContainer: document.getElementById("optionsContainer"),
@@ -838,28 +1188,36 @@
       nextBtnText: document.getElementById("nextBtnText"),
 
       resultScreen: document.getElementById("resultScreen"),
-      resultDateBadge: document.getElementById("resultDateBadge"),
+      ticketLevelName: document.getElementById("ticketLevelName"),
+      ticketPnr: document.getElementById("ticketPnr"),
       finalPlayerName: document.getElementById("finalPlayerName"),
+      resultDateBadge: document.getElementById("resultDateBadge"),
       rankBadgeText: document.getElementById("rankBadgeText"),
       finalScoreValue: document.getElementById("finalScoreValue"),
+      finalTotalMax: document.getElementById("finalTotalMax"),
       finalAccuracyValue: document.getElementById("finalAccuracyValue"),
       correctCountVal: document.getElementById("correctCountVal"),
       wrongCountVal: document.getElementById("wrongCountVal"),
       skipCountVal: document.getElementById("skipCountVal"),
       whatsappShareBtn: document.getElementById("whatsappShareBtn"),
       copyScoreBtn: document.getElementById("copyScoreBtn"),
-      playAgainBtn: document.getElementById("playAgainBtn"),
+      nextLevelBtn: document.getElementById("nextLevelBtn"),
+      resultHomeBtn: document.getElementById("resultHomeBtn"),
       toggleReviewBtn: document.getElementById("toggleReviewBtn"),
       reviewChevron: document.getElementById("reviewChevron"),
       reviewListContainer: document.getElementById("reviewListContainer"),
+
+      exitModal: document.getElementById("exitModal"),
+      cancelExitBtn: document.getElementById("cancelExitBtn"),
+      confirmExitBtn: document.getElementById("confirmExitBtn"),
 
       toastBox: document.getElementById("toastBox"),
       toastMessage: document.getElementById("toastMessage")
     };
 
-    /* =========================================================
+    /* ============================================================
        REALISTIC INDIAN RAILWAYS WEB AUDIO API SOUND ENGINE
-       ========================================================= */
+       ============================================================ */
     let audioCtx = null;
 
     function getAudioCtx() {
@@ -878,9 +1236,7 @@
     }
 
     /**
-     * 1. Dual-Tone Indian Railways Locomotive Horn (WAP-7 / WDP-4 Style)
-     * Layered detuned sawtooth + triangle oscillators (~277Hz & 349Hz + overtones)
-     * routed through a warm 1100Hz low-pass filter with air-pressure swell & subtle echo.
+     * 1. Realistic Layered Dual-Tone Indian Railways / Vande Bharat Air Horn
      */
     function playRailwayHorn(duration = 1.15) {
       if (!state.soundEnabled) return;
@@ -889,25 +1245,21 @@
 
       try {
         const now = ctx.currentTime;
-
-        // Master gain with air-pressure attack & release swell
         const masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, now);
         masterGain.gain.linearRampToValueAtTime(0.24, now + 0.14);
         masterGain.gain.setValueAtTime(0.22, now + duration - 0.28);
         masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
-        // Warm low-pass filter to remove harsh digital buzz
         const lpFilter = ctx.createBiquadFilter();
         lpFilter.type = "lowpass";
-        lpFilter.frequency.setValueAtTime(1100, now);
-        lpFilter.Q.setValueAtTime(1.4, now);
+        lpFilter.frequency.setValueAtTime(1150, now);
+        lpFilter.Q.setValueAtTime(1.3, now);
 
-        // Subtle station echo / delay
         const delay = ctx.createDelay();
-        delay.delayTime.setValueAtTime(0.18, now);
+        delay.delayTime.setValueAtTime(0.17, now);
         const echoGain = ctx.createGain();
-        echoGain.gain.setValueAtTime(0.22, now);
+        echoGain.gain.setValueAtTime(0.2, now);
 
         lpFilter.connect(masterGain);
         masterGain.connect(ctx.destination);
@@ -915,13 +1267,12 @@
         delay.connect(echoGain);
         echoGain.connect(ctx.destination);
 
-        // Dual-tone frequencies: C#4 (277.18Hz) & F4 (349.23Hz) with detuned layers + overtone
         const layers = [
-          { freq: 277.18, type: "sawtooth", gain: 0.35, detune: -4 },
+          { freq: 277.18, type: "sawtooth", gain: 0.34, detune: -4 },
           { freq: 277.18, type: "triangle", gain: 0.30, detune: +5 },
-          { freq: 349.23, type: "sawtooth", gain: 0.35, detune: -3 },
+          { freq: 349.23, type: "sawtooth", gain: 0.34, detune: -3 },
           { freq: 349.23, type: "triangle", gain: 0.30, detune: +4 },
-          { freq: 554.37, type: "triangle", gain: 0.12, detune: 0 } // subtle 2nd harmonic
+          { freq: 554.37, type: "triangle", gain: 0.12, detune: 0 }
         ];
 
         layers.forEach((l) => {
@@ -931,10 +1282,8 @@
           osc.frequency.setValueAtTime(l.freq, now);
           osc.detune.setValueAtTime(l.detune, now);
           g.gain.setValueAtTime(l.gain, now);
-
           osc.connect(g);
           g.connect(lpFilter);
-
           osc.start(now);
           osc.stop(now + duration + 0.05);
         });
@@ -951,9 +1300,9 @@
 
       try {
         const now = ctx.currentTime;
-        const notes = [523.25, 659.25, 783.99, 659.25]; // C5 - E5 - G5 - E5
+        const notes = [523.25, 659.25, 783.99, 659.25];
         notes.forEach((freq, i) => {
-          const start = now + i * 0.14;
+          const start = now + i * 0.13;
           const osc = ctx.createOscillator();
           const overtone = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -964,11 +1313,11 @@
           overtone.frequency.setValueAtTime(freq * 2, start);
 
           const overGain = ctx.createGain();
-          overGain.gain.setValueAtTime(0.15, start);
+          overGain.gain.setValueAtTime(0.14, start);
 
           gain.gain.setValueAtTime(0.001, start);
           gain.gain.linearRampToValueAtTime(0.14, start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.38);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.36);
 
           osc.connect(gain);
           overtone.connect(overGain);
@@ -977,14 +1326,14 @@
 
           osc.start(start);
           overtone.start(start);
-          osc.stop(start + 0.4);
-          overtone.stop(start + 0.4);
+          osc.stop(start + 0.38);
+          overtone.stop(start + 0.38);
         });
       } catch (e) {}
     }
 
     /**
-     * 3. Train Track Clack ('Dhak-Dhak' Rail Joint Rhythm)
+     * 3. Rhythmic Rail-Joint "Dhak-Dhak" Track Clack
      */
     function playTrackClack() {
       if (!state.soundEnabled) return;
@@ -993,10 +1342,8 @@
 
       try {
         const now = ctx.currentTime;
-        const hits = [0, 0.12, 0.32, 0.44]; // Authentic 'dhak-dhak ... dhak-dhak'
-        hits.forEach((offset) => {
+        [0, 0.12, 0.31, 0.43].forEach((offset) => {
           const t = now + offset;
-          // Low metallic thump
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = "triangle";
@@ -1013,9 +1360,9 @@
     }
 
     /**
-     * 4. Correct Answer: Clean Pleasant Station Bell Chime
+     * 4. Crisp Green-Signal Bell Ding on Correct Answer
      */
-    function playCorrectChime() {
+    function playCorrectBell() {
       if (!state.soundEnabled) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -1023,50 +1370,50 @@
       try {
         const now = ctx.currentTime;
         [659.25, 987.77].forEach((freq, idx) => {
-          const t = now + idx * 0.1;
+          const t = now + idx * 0.09;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, t);
           g.gain.setValueAtTime(0.001, t);
           g.gain.linearRampToValueAtTime(0.15, t + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
           osc.connect(g);
           g.connect(ctx.destination);
           osc.start(t);
-          osc.stop(t + 0.36);
+          osc.stop(t + 0.35);
         });
       } catch (e) {}
     }
 
     /**
-     * 5. Wrong Answer / Time Up: Realistic Air-Brake Hiss + Subtle Warning Tone
+     * 5. Realistic Pneumatic Air-Brake Hiss on Wrong Answer / Timeout
      */
-    function playAirBrakeWrong() {
+    function playAirBrakeHiss() {
       if (!state.soundEnabled) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
 
       try {
         const now = ctx.currentTime;
-        // Filtered white noise for compressed air-brake release hiss
-        const bufferSize = ctx.sampleRate * 0.38;
+        const bufferSize = Math.floor(ctx.sampleRate * 0.38);
         const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
           data[i] = Math.random() * 2 - 1;
         }
+
         const noise = ctx.createBufferSource();
         noise.buffer = buffer;
 
         const bpFilter = ctx.createBiquadFilter();
         bpFilter.type = "bandpass";
-        bpFilter.frequency.setValueAtTime(2200, now);
-        bpFilter.Q.setValueAtTime(0.8, now);
+        bpFilter.frequency.setValueAtTime(2300, now);
+        bpFilter.Q.setValueAtTime(0.85, now);
 
         const noiseGain = ctx.createGain();
         noiseGain.gain.setValueAtTime(0.001, now);
-        noiseGain.gain.linearRampToValueAtTime(0.12, now + 0.04);
+        noiseGain.gain.linearRampToValueAtTime(0.13, now + 0.04);
         noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
 
         noise.connect(bpFilter);
@@ -1074,23 +1421,22 @@
         noiseGain.connect(ctx.destination);
         noise.start(now);
 
-        // Low warning tone
         const osc = ctx.createOscillator();
         const og = ctx.createGain();
         osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(195, now);
-        osc.frequency.linearRampToValueAtTime(145, now + 0.28);
-        og.gain.setValueAtTime(0.08, now);
-        og.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.26);
+        og.gain.setValueAtTime(0.07, now);
+        og.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
         osc.connect(og);
         og.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.32);
+        osc.stop(now + 0.3);
       } catch (e) {}
     }
 
     /**
-     * 6. Last 5 Seconds: Crisp Subtle Countdown Tick
+     * 6. Subtle Countdown Tick (Last 5 Seconds)
      */
     function playTick() {
       if (!state.soundEnabled) return;
@@ -1103,7 +1449,7 @@
         const g = ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(880, now);
-        g.gain.setValueAtTime(0.05, now);
+        g.gain.setValueAtTime(0.045, now);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
         osc.connect(g);
         g.connect(ctx.destination);
@@ -1112,41 +1458,74 @@
       } catch (e) {}
     }
 
-    /* =========================================================
-       SVG TRAIN POSITION & 3-ASPECT SIGNAL CONTROLLER
-       ========================================================= */
+    /* ============================================================
+       SVG TRAIN MOVEMENT & 3-ASPECT SIGNAL CONTROLLER
+       ============================================================ */
     function setSignalAspect(aspect) {
-      // Reset all lenses to dim off-state
       el.sigGreen.setAttribute("fill", "#14532D");
       el.sigGreen.removeAttribute("filter");
-      el.sigYellow.setAttribute("fill", "#451A03");
-      el.sigYellow.removeAttribute("filter");
+      el.sigAmber.setAttribute("fill", "#451A03");
+      el.sigAmber.removeAttribute("filter");
       el.sigRed.setAttribute("fill", "#450A0A");
       el.sigRed.removeAttribute("filter");
 
       if (aspect === "green") {
         el.sigGreen.setAttribute("fill", "#22C55E");
         el.sigGreen.setAttribute("filter", "url(#glowGreen)");
-      } else if (aspect === "yellow") {
-        el.sigYellow.setAttribute("fill", "#FBBF24");
-        el.sigYellow.setAttribute("filter", "url(#glowYellow)");
+      } else if (aspect === "amber") {
+        el.sigAmber.setAttribute("fill", "#F59E0B");
+        el.sigAmber.setAttribute("filter", "url(#glowAmber)");
       } else if (aspect === "red") {
         el.sigRed.setAttribute("fill", "#EF4444");
         el.sigRed.setAttribute("filter", "url(#glowRed)");
       }
     }
 
-    function updateTrainPosition(stepIndex) {
-      // Moves smoothly from x=8 (start) up to x=270 (Station 10 before signal post)
-      const clamped = Math.max(0, Math.min(QUESTIONS.length, stepIndex));
-      const translateX = 8 + (clamped / QUESTIONS.length) * 262;
+    function updateTrainPosition(currentStep, totalSteps) {
+      const safeTotal = Math.max(1, totalSteps);
+      const ratio = Math.max(0, Math.min(1, currentStep / safeTotal));
+      // Train glides smoothly from x=14 up to x=448 (right before signal post)
+      const translateX = 14 + ratio * 434;
       el.trainGroup.setAttribute("transform", `translate(${translateX.toFixed(1)}, 0)`);
-      el.stationProgressLabel.textContent = `PLATFORM ${clamped} / ${QUESTIONS.length}`;
+      el.stationProgressLabel.textContent = `KM ${currentStep} / ${totalSteps}`;
     }
 
-    /* =========================================================
-       HELPER FUNCTIONS
-       ========================================================= */
+    /* ============================================================
+       UTILITIES & LOCALSTORAGE
+       ============================================================ */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatScore(val) {
+      const rounded = Math.round(val * 100) / 100;
+      return Object.is(rounded, -0) ? "0.00" : rounded.toFixed(2);
+    }
+
+    function getSavedBestScores() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_BEST_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveBestScore(levelId, newScore) {
+      try {
+        const scores = getSavedBestScores();
+        const prev = typeof scores[levelId] === "number" ? scores[levelId] : -999;
+        if (newScore > prev) {
+          scores[levelId] = Math.round(newScore * 100) / 100;
+          localStorage.setItem(STORAGE_BEST_KEY, JSON.stringify(scores));
+        }
+      } catch (e) {}
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       el.toastMessage.textContent = msg;
@@ -1159,86 +1538,188 @@
       }, 2400);
     }
 
-    function formatScore(val) {
-      const rounded = Math.round(val * 100) / 100;
-      return Object.is(rounded, -0) ? "0.00" : rounded.toFixed(2);
+    /* ============================================================
+       HOME SCREEN: RENDER 5 LEVEL CARDS
+       ============================================================ */
+    function renderLevelCards() {
+      const bestScores = getSavedBestScores();
+      el.levelsGrid.innerHTML = "";
+
+      LEVELS.forEach((lvl) => {
+        const bestVal = bestScores[lvl.id];
+        const hasBest = typeof bestVal === "number";
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `btn-tactile text-left bg-white rounded-2xl p-4 sm:p-5 border-2 border-slate-200 ${lvl.accentBorder} shadow-sm hover:shadow-md flex flex-col justify-between gap-3 ${lvl.fullWidth ? "md:col-span-2 bg-gradient-to-r from-white via-white to-orange-50/50" : ""}`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 w-full">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-2xl shrink-0">
+                ${lvl.icon}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                  <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-railRoyal">${lvl.badge}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${lvl.badgeClass}">${lvl.marathiTag}</span>
+                </div>
+                <h4 class="text-base font-extrabold text-inkDark leading-snug">${lvl.name}</h4>
+              </div>
+            </div>
+
+            <div class="text-right shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-inkDark font-mono text-[11px] font-extrabold">
+                ${lvl.count} Qs • ${lvl.timePerQ}s
+              </span>
+            </div>
+          </div>
+
+          <p class="text-xs text-inkMuted leading-relaxed">${lvl.desc}</p>
+
+          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between w-full">
+            <span class="text-xs font-bold ${hasBest ? "text-sigGreen" : "text-slate-400"}">
+              ${hasBest ? `🏅 Best Score: ${formatScore(bestVal)} / ${lvl.count}` : "✨ अद्याप खेळले नाही"}
+            </span>
+            <span class="text-xs font-extrabold text-railBlue flex items-center gap-1">
+              <span>Start</span>
+              <span>→</span>
+            </span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => startLevel(lvl.id));
+        el.levelsGrid.appendChild(card);
+      });
     }
 
-    /* =========================================================
-       QUIZ GAMEPLAY ENGINE
-       ========================================================= */
-    function startGame() {
+    /* ============================================================
+       BUILD QUESTION SET FOR SELECTED LEVEL
+       ============================================================ */
+    function buildQuestionsForLevel(levelId) {
+      const easyPool = shuffleArray(QUESTION_BANK.filter((q) => q.difficulty === "Easy"));
+      const mediumPool = shuffleArray(QUESTION_BANK.filter((q) => q.difficulty === "Medium"));
+      const hardPool = shuffleArray(QUESTION_BANK.filter((q) => q.difficulty === "Hard"));
+
+      if (levelId === "level1") return easyPool.slice(0, 10);
+      if (levelId === "level2") return mediumPool.slice(0, 10);
+      if (levelId === "level3") return hardPool.slice(0, 10);
+      if (levelId === "level4") {
+        // Mixed 10: 3 Easy + 4 Medium + 3 Hard shuffled
+        return shuffleArray([
+          ...easyPool.slice(0, 3),
+          ...mediumPool.slice(0, 4),
+          ...hardPool.slice(0, 3)
+        ]);
+      }
+      // Mega Marathon: All 40 Mixed & Shuffled
+      return shuffleArray(QUESTION_BANK);
+    }
+
+    /* ============================================================
+       START SELECTED LEVEL
+       ============================================================ */
+    function startLevel(levelId) {
       const rawName = el.playerNameInput.value.trim();
       if (!rawName) {
         el.nameErrorMsg.classList.remove("hidden");
-        el.playerNameInput.classList.add("border-railRed");
+        el.playerNameInput.classList.add("border-sigRed");
         el.playerNameInput.focus();
-        playAirBrakeWrong();
+        playAirBrakeHiss();
+        showToast("⚠️ कृपया आधी तुमचं नाव लिहा!");
         return;
       }
 
       el.nameErrorMsg.classList.add("hidden");
-      el.playerNameInput.classList.remove("border-railRed");
+      el.playerNameInput.classList.remove("border-sigRed");
 
+      // Save passenger name in localStorage
       state.playerName = rawName;
+      try {
+        localStorage.setItem(STORAGE_NAME_KEY, rawName);
+      } catch (e) {}
+
+      const lvl = LEVELS.find((l) => l.id === levelId) || LEVELS[0];
+      state.currentLevel = lvl;
+      state.questions = buildQuestionsForLevel(lvl.id);
       state.currentIndex = 0;
       state.score = 0;
       state.correctCount = 0;
       state.wrongCount = 0;
       state.skipCount = 0;
       state.history = [];
+      state.autoAdvance = el.autoAdvanceToggle.checked;
 
-      // Authentic departure horn!
-      playRailwayHorn(1.1);
+      // Play Station Chime + Brief Horn on Departure
+      playStationChime();
+      setTimeout(() => playRailwayHorn(0.85), 540);
 
-      el.startScreen.classList.add("hidden");
+      el.trackModeLabel.textContent = `${lvl.name.toUpperCase()} • ACTIVE`;
+      el.navHomeBtn.classList.remove("hidden");
+      el.homeScreen.classList.add("hidden");
       el.resultScreen.classList.add("hidden");
       el.quizScreen.classList.remove("hidden");
 
       loadQuestion();
     }
 
+    /* ============================================================
+       LOAD QUESTION & TIMER LOGIC
+       ============================================================ */
     function loadQuestion() {
       clearInterval(state.timerInterval);
+      clearTimeout(state.autoNextTimeout);
       state.isAnswered = false;
-      state.timeLeft = QUESTION_TIME;
+      state.timeLeft = state.currentLevel.timePerQ;
 
-      const currentQ = QUESTIONS[state.currentIndex];
-      const total = QUESTIONS.length;
+      const currentQ = state.questions[state.currentIndex];
+      const total = state.questions.length;
 
-      // Update SVG Train & Signal
-      updateTrainPosition(state.currentIndex + 1);
-      setSignalAspect("yellow");
+      // Update Train Position & Signal
+      updateTrainPosition(state.currentIndex + 1, total);
+      setSignalAspect("amber");
 
-      // Update Telemetry
-      el.questionCounter.textContent = `${state.currentIndex + 1}/${total}`;
+      // Update Telemetry Badges
+      el.questionCounter.textContent = `${state.currentIndex + 1} / ${total}`;
       el.liveScore.textContent = formatScore(state.score);
-      el.categoryTag.textContent = currentQ.category;
+      el.categoryBadge.textContent = currentQ.category;
+      el.mobileCategoryLabel.textContent = currentQ.category;
 
+      // Difficulty Tag Styling
+      el.difficultyBadge.textContent = currentQ.difficulty;
+      if (currentQ.difficulty === "Easy") {
+        el.difficultyBadge.className = "px-2.5 py-1.5 rounded-xl text-xs font-extrabold border bg-green-50 text-sigGreen border-green-200";
+      } else if (currentQ.difficulty === "Medium") {
+        el.difficultyBadge.className = "px-2.5 py-1.5 rounded-xl text-xs font-extrabold border bg-amber-50 text-sigAmber border-amber-200";
+      } else {
+        el.difficultyBadge.className = "px-2.5 py-1.5 rounded-xl text-xs font-extrabold border bg-red-50 text-sigRed border-red-200";
+      }
+
+      // Reset Feedback UI
       el.questionStatusTag.classList.add("hidden");
       el.feedbackSection.classList.add("hidden");
       el.skipWrapper.classList.remove("hidden");
 
-      // Re-trigger card entrance animation
+      // Smooth entrance animation
       el.questionCard.classList.remove("animate-fade-up");
       void el.questionCard.offsetWidth;
       el.questionCard.classList.add("animate-fade-up");
 
       el.questionText.textContent = currentQ.q;
 
-      // Render 4 Options
-      const labels = ["A", "B", "C", "D"];
+      // Build 4 Option Buttons
+      const letters = ["A", "B", "C", "D"];
       el.optionsContainer.innerHTML = "";
 
       currentQ.options.forEach((optText, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className =
-          "btn-tactile w-full text-left p-3.5 rounded-xl bg-railCard hover:bg-[#192E4C] border border-railBorder flex items-center gap-3 transition";
+          "btn-tactile w-full text-left p-4 rounded-2xl bg-white hover:bg-blue-50/60 border-2 border-slate-200 hover:border-railBlue/50 shadow-xs flex items-center gap-3.5 transition";
         btn.innerHTML = `
-          <span class="opt-letter w-7 h-7 rounded-lg bg-[#0A1628] border border-railBorder text-railAmber font-mono font-extrabold text-xs flex items-center justify-center shrink-0">${labels[idx]}</span>
-          <span class="opt-text text-sm font-semibold text-railText leading-snug flex-1">${optText}</span>
-          <span class="opt-badge text-sm shrink-0"></span>
+          <span class="opt-letter w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 text-railRoyal font-mono font-extrabold text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+          <span class="opt-text text-sm sm:text-base font-semibold text-inkDark leading-snug flex-1">${optText}</span>
+          <span class="opt-badge text-base shrink-0"></span>
         `;
         btn.addEventListener("click", () => handleAnswer(idx));
         el.optionsContainer.appendChild(btn);
@@ -1269,29 +1750,33 @@
     }
 
     function updateTimerUI() {
+      const maxT = state.currentLevel.timePerQ;
       el.timerText.textContent = `${state.timeLeft}s`;
-      const pct = Math.max(0, (state.timeLeft / QUESTION_TIME) * 100);
+      const pct = Math.max(0, (state.timeLeft / maxT) * 100);
       el.timerBar.style.width = `${pct}%`;
 
       if (state.timeLeft <= 5) {
-        el.timerText.classList.remove("text-railAmber");
-        el.timerText.classList.add("text-red-400", "animate-urgent");
-        el.timerBar.classList.remove("bg-railAmber");
-        el.timerBar.classList.add("bg-railRed");
+        el.timerPill.classList.remove("bg-railRoyal");
+        el.timerPill.classList.add("bg-sigRed", "animate-urgent");
+        el.timerBar.classList.remove("from-railBlue", "to-railSaffron");
+        el.timerBar.classList.add("from-sigRed", "to-red-600");
       } else {
-        el.timerText.classList.add("text-railAmber");
-        el.timerText.classList.remove("text-red-400", "animate-urgent");
-        el.timerBar.classList.add("bg-railAmber");
-        el.timerBar.classList.remove("bg-railRed");
+        el.timerPill.classList.add("bg-railRoyal");
+        el.timerPill.classList.remove("bg-sigRed", "animate-urgent");
+        el.timerBar.classList.add("from-railBlue", "to-railSaffron");
+        el.timerBar.classList.remove("from-sigRed", "to-red-600");
       }
     }
 
+    /* ============================================================
+       HANDLE ANSWER / SKIP / TIMEOUT
+       ============================================================ */
     function handleAnswer(selectedIdx) {
       if (state.isAnswered) return;
       state.isAnswered = true;
       clearInterval(state.timerInterval);
 
-      const currentQ = QUESTIONS[state.currentIndex];
+      const currentQ = state.questions[state.currentIndex];
       const isCorrect = selectedIdx === currentQ.correct;
       const buttons = el.optionsContainer.querySelectorAll("button");
 
@@ -1301,18 +1786,18 @@
         const badge = btn.querySelector(".opt-badge");
 
         if (idx === currentQ.correct) {
-          btn.classList.remove("bg-railCard", "border-railBorder", "hover:bg-[#192E4C]");
-          btn.classList.add("bg-railGreen/20", "border-railGreen");
-          letter.classList.remove("bg-[#0A1628]", "text-railAmber", "border-railBorder");
-          letter.classList.add("bg-railGreen", "text-white", "border-railGreen");
+          btn.classList.remove("bg-white", "border-slate-200", "hover:bg-blue-50/60");
+          btn.classList.add("bg-green-50", "border-sigGreen");
+          letter.classList.remove("bg-slate-100", "text-railRoyal", "border-slate-200");
+          letter.classList.add("bg-sigGreen", "text-white", "border-sigGreen");
           badge.textContent = "✅";
         }
 
         if (idx === selectedIdx && !isCorrect) {
-          btn.classList.remove("bg-railCard", "border-railBorder", "hover:bg-[#192E4C]");
-          btn.classList.add("bg-railRed/20", "border-railRed", "animate-shake");
-          letter.classList.remove("bg-[#0A1628]", "text-railAmber", "border-railBorder");
-          letter.classList.add("bg-railRed", "text-white", "border-railRed");
+          btn.classList.remove("bg-white", "border-slate-200", "hover:bg-blue-50/60");
+          btn.classList.add("bg-red-50", "border-sigRed", "animate-shake");
+          letter.classList.remove("bg-slate-100", "text-railRoyal", "border-slate-200");
+          letter.classList.add("bg-sigRed", "text-white", "border-sigRed");
           badge.textContent = "❌";
         }
       });
@@ -1321,18 +1806,20 @@
         state.score += POSITIVE_MARK;
         state.correctCount++;
         setSignalAspect("green");
-        playCorrectChime();
-        showStatusTag("✅ बरोबर (+1.00)", "bg-railGreen/20 text-green-300 border border-railGreen/50");
+        playCorrectBell();
+        showStatusTag("✅ बरोबर (+1.00)", "bg-green-50 text-sigGreen border-green-300");
       } else {
         state.score -= NEGATIVE_MARK;
         state.wrongCount++;
         setSignalAspect("red");
-        playAirBrakeWrong();
-        showStatusTag("❌ चुकीचे (-0.33)", "bg-railRed/20 text-red-300 border border-railRed/50");
+        playAirBrakeHiss();
+        showStatusTag("❌ चुकीचे (-0.33)", "bg-red-50 text-sigRed border-red-300");
       }
 
       state.history.push({
         question: currentQ.q,
+        difficulty: currentQ.difficulty,
+        category: currentQ.category,
         options: currentQ.options,
         correctIdx: currentQ.correct,
         selectedIdx: selectedIdx,
@@ -1348,16 +1835,18 @@
       state.isAnswered = true;
       clearInterval(state.timerInterval);
 
-      const currentQ = QUESTIONS[state.currentIndex];
+      const currentQ = state.questions[state.currentIndex];
       state.skipCount++;
-      setSignalAspect("yellow");
+      setSignalAspect("amber");
       playTick();
 
       highlightCorrectOnly(currentQ.correct);
-      showStatusTag("⏭ Skipped (0.00)", "bg-slate-700/50 text-slate-200 border border-slate-500/50");
+      showStatusTag("⏭️ Skipped (0.00)", "bg-slate-100 text-inkMuted border-slate-300");
 
       state.history.push({
         question: currentQ.q,
+        difficulty: currentQ.difficulty,
+        category: currentQ.category,
         options: currentQ.options,
         correctIdx: currentQ.correct,
         selectedIdx: null,
@@ -1372,16 +1861,18 @@
       if (state.isAnswered) return;
       state.isAnswered = true;
 
-      const currentQ = QUESTIONS[state.currentIndex];
+      const currentQ = state.questions[state.currentIndex];
       state.skipCount++;
       setSignalAspect("red");
-      playAirBrakeWrong();
+      playAirBrakeHiss();
 
       highlightCorrectOnly(currentQ.correct);
-      showStatusTag("⏱ वेळ संपली (0.00)", "bg-railAmber/20 text-railAmber border border-railAmber/50");
+      showStatusTag("⏱️ वेळ संपली (0.00)", "bg-amber-50 text-sigAmber border-amber-300");
 
       state.history.push({
         question: currentQ.q,
+        difficulty: currentQ.difficulty,
+        category: currentQ.category,
         options: currentQ.options,
         correctIdx: currentQ.correct,
         selectedIdx: null,
@@ -1399,10 +1890,10 @@
         if (idx === correctIdx) {
           const letter = btn.querySelector(".opt-letter");
           const badge = btn.querySelector(".opt-badge");
-          btn.classList.remove("bg-railCard", "border-railBorder");
-          btn.classList.add("bg-railGreen/20", "border-railGreen");
-          letter.classList.remove("bg-[#0A1628]", "text-railAmber");
-          letter.classList.add("bg-railGreen", "text-white");
+          btn.classList.remove("bg-white", "border-slate-200");
+          btn.classList.add("bg-green-50", "border-sigGreen");
+          letter.classList.remove("bg-slate-100", "text-railRoyal");
+          letter.classList.add("bg-sigGreen", "text-white", "border-sigGreen");
           badge.textContent = "✅";
         }
       });
@@ -1410,7 +1901,7 @@
 
     function showStatusTag(text, classes) {
       el.questionStatusTag.textContent = text;
-      el.questionStatusTag.className = `text-[11px] font-extrabold px-2.5 py-0.5 rounded-md ${classes}`;
+      el.questionStatusTag.className = `text-xs font-extrabold px-2.5 py-1 rounded-lg border ${classes}`;
     }
 
     function revealFeedback(explanation) {
@@ -1418,11 +1909,18 @@
       el.skipWrapper.classList.add("hidden");
       el.explanationText.textContent = explanation;
       el.feedbackSection.classList.remove("hidden");
-      el.timerText.classList.remove("animate-urgent");
+      el.timerPill.classList.remove("animate-urgent");
+
+      if (state.autoAdvance) {
+        state.autoNextTimeout = setTimeout(() => {
+          nextQuestion();
+        }, 2500);
+      }
     }
 
     function nextQuestion() {
-      if (state.currentIndex < QUESTIONS.length - 1) {
+      clearTimeout(state.autoNextTimeout);
+      if (state.currentIndex < state.questions.length - 1) {
         playTrackClack();
         state.currentIndex++;
         loadQuestion();
@@ -1431,42 +1929,64 @@
       }
     }
 
+    /* ============================================================
+       E-TICKET SCORECARD & FULL ANSWER REVIEW
+       ============================================================ */
     function showResults() {
       clearInterval(state.timerInterval);
+      clearTimeout(state.autoNextTimeout);
+
+      const total = state.questions.length;
+      saveBestScore(state.currentLevel.id, state.score);
+
       el.quizScreen.classList.add("hidden");
       el.resultScreen.classList.remove("hidden");
+      el.trackModeLabel.textContent = `${state.currentLevel.name.toUpperCase()} • COMPLETED`;
 
       setSignalAspect("green");
       playStationChime();
-      setTimeout(() => playRailwayHorn(1.0), 620);
+      setTimeout(() => playRailwayHorn(1.0), 580);
 
       const attempted = state.correctCount + state.wrongCount;
       const accuracy = attempted > 0 ? Math.round((state.correctCount / attempted) * 100) : 0;
+      const scorePct = (state.score / total) * 100;
 
-      // Railway Rank Assignment
-      let rankText = "📘 Railway Apprentice (सराव सुरू ठेवा)";
-      if (state.score >= 8.5) {
-        rankText = "🏆 Station Master (RRB Topper)";
-      } else if (state.score >= 6.5) {
+      // Railway Rank Assignment (Percentage-based so it works for 10 & 40 Qs)
+      let rankText = "📘 ALP Trainee (सराव सुरू ठेवा)";
+      if (scorePct >= 85) {
+        rankText = "🏆 Station Master (RRB Topper!)";
+      } else if (scorePct >= 65) {
         rankText = "🚆 Senior CCTC (Level 5)";
-      } else if (state.score >= 4.0) {
+      } else if (scorePct >= 45) {
         rankText = "⭐ Goods Train Manager";
       }
 
+      // Generate Authentic-Looking PNR & Date
+      const pnrNum = `${Math.floor(200 + Math.random() * 799)}-${Math.floor(100000 + Math.random() * 899999)}`;
       const today = new Date();
-      el.resultDateBadge.textContent = today.toLocaleDateString("en-IN", {
+      const formattedDate = today.toLocaleDateString("en-IN", {
         day: "2-digit",
         month: "short",
         year: "numeric"
       });
 
+      el.ticketLevelName.textContent = `${state.currentLevel.icon} ${state.currentLevel.name}`;
+      el.ticketPnr.textContent = pnrNum;
       el.finalPlayerName.textContent = state.playerName;
+      el.resultDateBadge.textContent = formattedDate;
       el.rankBadgeText.textContent = rankText;
       el.finalScoreValue.textContent = formatScore(state.score);
+      el.finalTotalMax.textContent = ` / ${total}`;
       el.finalAccuracyValue.textContent = `${accuracy}%`;
       el.correctCountVal.textContent = state.correctCount;
       el.wrongCountVal.textContent = state.wrongCount;
       el.skipCountVal.textContent = state.skipCount;
+
+      // Update "Play Next Level" button label
+      const currentLvlIdx = LEVELS.findIndex((l) => l.id === state.currentLevel.id);
+      const nextLvl = LEVELS[(currentLvlIdx + 1) % LEVELS.length];
+      el.nextLevelBtn.innerHTML = `<span>🚆 Play Next: ${nextLvl.name}</span>`;
+      el.nextLevelBtn.dataset.nextId = nextLvl.id;
 
       buildReviewList();
     }
@@ -1478,46 +1998,52 @@
 
       state.history.forEach((item, index) => {
         const div = document.createElement("div");
-        div.className = "p-4 space-y-1.5 text-xs";
+        div.className = "p-4 space-y-1.5 text-xs sm:text-sm";
 
-        let badge = `<span class="px-2 py-0.5 rounded bg-slate-700 text-slate-200 font-bold">⏭ Skip</span>`;
+        let badge = `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-inkMuted font-bold text-[11px]">⏭️ Skip</span>`;
         if (item.status === "correct") {
-          badge = `<span class="px-2 py-0.5 rounded bg-railGreen/20 text-green-300 font-bold">✅ +1</span>`;
+          badge = `<span class="px-2 py-0.5 rounded-md bg-green-50 text-sigGreen border border-green-200 font-bold text-[11px]">✅ +1.00</span>`;
         } else if (item.status === "wrong") {
-          badge = `<span class="px-2 py-0.5 rounded bg-railRed/20 text-red-300 font-bold">❌ -0.33</span>`;
+          badge = `<span class="px-2 py-0.5 rounded-md bg-red-50 text-sigRed border border-red-200 font-bold text-[11px]">❌ -0.33</span>`;
         } else if (item.status === "timeout") {
-          badge = `<span class="px-2 py-0.5 rounded bg-railAmber/20 text-railAmber font-bold">⏱ Time Up</span>`;
+          badge = `<span class="px-2 py-0.5 rounded-md bg-amber-50 text-sigAmber border border-amber-200 font-bold text-[11px]">⏱️ Time Up</span>`;
         }
 
-        const wrongLine =
+        const yourAnsHtml =
           item.status === "wrong"
-            ? `<p class="text-red-300 font-semibold">तुमचं उत्तर: ${item.options[item.selectedIdx]}</p>`
+            ? `<p class="text-sigRed font-semibold text-xs">तुमचं उत्तर: ${item.options[item.selectedIdx]}</p>`
             : "";
 
         div.innerHTML = `
           <div class="flex items-start justify-between gap-2">
-            <p class="font-bold text-railText leading-snug">Q${index + 1}. ${item.question}</p>
+            <p class="font-bold text-inkDark leading-snug">
+              <span class="text-railRoyal font-mono">Q${index + 1}.</span> ${item.question}
+            </p>
             <div class="shrink-0">${badge}</div>
           </div>
-          ${wrongLine}
-          <p class="text-green-400 font-bold">अचूक उत्तर: ${item.options[item.correctIdx]}</p>
-          <p class="text-slate-300 leading-relaxed">💡 ${item.explanation}</p>
+          <div class="flex items-center gap-1.5 text-[10px] font-bold text-slate-400">
+            <span>${item.category}</span> • <span>${item.difficulty}</span>
+          </div>
+          ${yourAnsHtml}
+          <p class="text-sigGreen font-bold text-xs">अचूक उत्तर: ${item.options[item.correctIdx]}</p>
+          <p class="text-inkMuted text-xs leading-relaxed">💡 ${item.explanation}</p>
         `;
         el.reviewListContainer.appendChild(div);
       });
     }
 
     function getShareMessage() {
+      const total = state.questions.length;
       const attempted = state.correctCount + state.wrongCount;
       const accuracy = attempted > 0 ? Math.round((state.correctCount / attempted) * 100) : 0;
 
       return (
-        `🚆 *RRB NTPC Express — PYQ Rapid Fire*\n` +
-        `_(RRB Updates Study Group)_\n\n` +
+        `🚆 *RRB NTPC Express — 40 PYQ Challenge*\n` +
+        `📌 *लेव्हल:* ${state.currentLevel.name}\n\n` +
         `👤 *नाव:* ${state.playerName}\n` +
-        `🏆 *अंतिम स्कोर:* *${formatScore(state.score)} / 10*\n` +
+        `🏆 *अंतिम स्कोर:* *${formatScore(state.score)} / ${total}*\n` +
         `🎯 *अचूकता (Accuracy):* ${accuracy}%\n` +
-        `✅ बरोबर: ${state.correctCount} | ❌ चुकीचे: ${state.wrongCount} | ⏭ Skip: ${state.skipCount}\n\n` +
+        `✅ बरोबर: ${state.correctCount} | ❌ चुकीचे: ${state.wrongCount} | ⏭️ Skip: ${state.skipCount}\n\n` +
         `🔥 तुम्ही माझा स्कोर मोडू शकता का? गेम खेळा आणि ग्रुपवर स्कोर शेअर करा!`
       );
     }
@@ -1535,15 +2061,31 @@
         document.execCommand("copy");
         document.body.removeChild(temp);
         playTick();
-        showToast("📋 स्कोर मेसेज कॉपी झाला! आता RRB Updates ग्रुपवर पेस्ट करा.");
+        showToast("📋 स्कोर मेसेज कॉपी झाला! आता WhatsApp ग्रुपवर पेस्ट करा.");
       } catch (e) {
         showToast("कॉपी करताना अडचण आली. कृपया WhatsApp Share बटण वापरा.");
       }
     }
 
-    /* =========================================================
-       EVENT LISTENERS
-       ========================================================= */
+    function goToHome() {
+      clearInterval(state.timerInterval);
+      clearTimeout(state.autoNextTimeout);
+
+      el.exitModal.classList.add("hidden");
+      el.quizScreen.classList.add("hidden");
+      el.resultScreen.classList.add("hidden");
+      el.navHomeBtn.classList.add("hidden");
+      el.homeScreen.classList.remove("hidden");
+
+      el.trackModeLabel.textContent = "VANDE BHARAT CORRIDOR • READY";
+      updateTrainPosition(0, 10);
+      setSignalAspect("amber");
+      renderLevelCards();
+    }
+
+    /* ============================================================
+       EVENT LISTENERS & INITIALIZATION
+       ============================================================ */
     el.soundToggleBtn.addEventListener("click", () => {
       state.soundEnabled = !state.soundEnabled;
       el.soundIcon.textContent = state.soundEnabled ? "🔊" : "🔇";
@@ -1553,13 +2095,24 @@
 
     el.testHornBtn.addEventListener("click", () => {
       playRailwayHorn(1.15);
-      showToast("📯 WAP-7 Dual-Tone Horn Active!");
+      showToast("📯 Vande Bharat Dual-Tone Horn Active!");
     });
 
-    el.startGameBtn.addEventListener("click", startGame);
+    el.navHomeBtn.addEventListener("click", () => {
+      if (!el.quizScreen.classList.contains("hidden")) {
+        el.exitModal.classList.remove("hidden");
+      } else {
+        goToHome();
+      }
+    });
 
-    el.playerNameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") startGame();
+    el.cancelExitBtn.addEventListener("click", () => {
+      el.exitModal.classList.add("hidden");
+    });
+
+    el.confirmExitBtn.addEventListener("click", () => {
+      playTick();
+      goToHome();
     });
 
     el.skipBtn.addEventListener("click", handleSkip);
@@ -1573,18 +2126,32 @@
 
     el.copyScoreBtn.addEventListener("click", copyScoreToClipboard);
 
-    el.playAgainBtn.addEventListener("click", () => {
-      playStationChime();
-      updateTrainPosition(0);
-      setSignalAspect("yellow");
-      el.resultScreen.classList.add("hidden");
-      el.startScreen.classList.remove("hidden");
+    el.nextLevelBtn.addEventListener("click", () => {
+      const nextId = el.nextLevelBtn.dataset.nextId || "level1";
+      startLevel(nextId);
+    });
+
+    el.resultHomeBtn.addEventListener("click", () => {
+      playTick();
+      goToHome();
     });
 
     el.toggleReviewBtn.addEventListener("click", () => {
       playTick();
       const isHidden = el.reviewListContainer.classList.toggle("hidden");
       el.reviewChevron.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+    });
+
+    // Boot App: Restore Saved Name & Render 5 Levels
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedName = localStorage.getItem(STORAGE_NAME_KEY);
+        if (savedName) el.playerNameInput.value = savedName;
+      } catch (e) {}
+
+      renderLevelCards();
+      updateTrainPosition(0, 10);
+      setSignalAspect("amber");
     });
   </script>
 </body>
