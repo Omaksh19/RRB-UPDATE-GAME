@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RAILWAY EXPRESS: RRB Mastery Game | Er Onkar Dhuri</title>
+
+  <!-- Google Fonts: Noto Sans Devanagari + Poppins + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            railDeep: '#0b132b',
+            railMid: '#1c2541',
+            railLight: '#283655',
+            signalGreen: '#10b981',
+            railGold: '#f59e0b',
+            railSaffron: '#f97316',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+            display: ['Poppins', '"Noto Sans Devanagari"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       CUSTOM RAILWAY THEME STYLES & ANIMATIONS
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #0b132b;
+      color: #f8fafc;
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+
+    /* Ambient deep royal blue radial backdrop */
+    .rail-backdrop {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.12), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(249, 115, 22, 0.12), transparent 40%),
+        linear-gradient(165deg, #0b132b 0%, #141e38 50%, #0d1630 100%);
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(28, 37, 65, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Tactile Button Press */
+    .btn-press {
+      transition: transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .btn-press:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    /* Welcome Hero SVG Train Animation */
+    @keyframes glideTrain {
+      0% { transform: translateX(-280px); }
+      100% { transform: translateX(460px); }
+    }
+    .train-glide {
+      animation: glideTrain 7.5s linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .star-twinkle-1 { animation: twinkle 2.4s ease-in-out infinite; }
+    .star-twinkle-2 { animation: twinkle 3.2s ease-in-out infinite 0.8s; }
+    .star-twinkle-3 { animation: twinkle 2.8s ease-in-out infinite 1.5s; }
+
+    @keyframes signalPulse {
+      0%, 100% { filter: drop-shadow(0 0 4px #10b981); opacity: 0.85; }
+      50% { filter: drop-shadow(0 0 12px #10b981); opacity: 1; }
+    }
+    .signal-glow {
+      animation: signalPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Screen Transitions */
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-screen {
+      animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Shake Animation on Wrong Answer */
+    @keyframes screenShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-7px); }
+      30% { transform: translateX(7px); }
+      45% { transform: translateX(-5px); }
+      60% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+    .animate-shake {
+      animation: screenShake 0.42s ease-in-out;
+    }
+
+    /* Glow Pop on Correct Answer */
+    @keyframes correctPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      50% { transform: scale(1.02); box-shadow: 0 0 22px 4px rgba(16, 185, 129, 0.45); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .animate-correct {
+      animation: correctPulse 0.45s ease-out;
+    }
+
+    /* Floating Score Popup (+1 / -0.33) */
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+      25% { opacity: 1; transform: translate(-50%, -10px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -58px) scale(1); }
+    }
+    .score-float {
+      animation: floatUpFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Combo Fire Badge Pulse */
+    @keyframes comboBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .combo-pulse {
+      animation: comboBounce 0.9s ease-in-out infinite;
+    }
+
+    /* Urgent Timer Pulse */
+    @keyframes urgentBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .timer-urgent {
+      animation: urgentBeat 0.55s ease-in-out infinite;
+    }
+
+    /* Railway Ticket Perforated Cutouts on Result Card */
+    .ticket-card {
+      position: relative;
+      background: linear-gradient(155deg, #162244 0%, #0d1630 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.65);
+    }
+    .ticket-notch-left, .ticket-notch-right {
+      position: absolute;
+      top: 56%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #0d1630;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      transform: translateY(-50%);
+      z-index: 5;
+    }
+    .ticket-notch-left { left: -12px; }
+    .ticket-notch-right { right: -12px; }
+
+    /* Developer Credit Shimmer */
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .dev-badge-text {
+      background: linear-gradient(90deg, #fbbf24 0%, #fff7ed 45%, #f97316 70%, #fbbf24 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 4s linear infinite;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="rail-backdrop min-h-screen flex flex-col">
+
+  <!-- Full-Screen Confetti Canvas for Level Wins -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Score Popup Anchor -->
+  <div id="floatingScoreLayer" class="fixed top-28 left-1/2 z-50 pointer-events-none"></div>
+
+  <!-- ============================================================
+       STICKY TOP NAVIGATION BAR
+       ============================================================ -->
+  <header class="sticky top-0 z-40 bg-[#0b132b]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand / Home Button -->
+      <button id="headerHomeBtn" type="button" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
+          <svg class="w-5 h-5 text-[#0b132b]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2l2-2h4l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-6H6V6h5v5zm5.5 6c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6h-5V6h5v5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display text-sm font-extrabold tracking-tight text-white leading-none">
+            RAILWAY <span class="text-amber-400">EXPRESS</span>
+          </h1>
+          <p class="text-[10px] font-semibold text-emerald-400 mt-0.5 leading-none">RRB Mastery Game</p>
+        </div>
+      </button>
+
+      <!-- Right Controls: Streak Pill + Sound Toggle -->
+      <div class="flex items-center gap-2">
+        <div id="headerStreakPill" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-orange-500/15 border border-orange-400/30 text-orange-300 text-xs font-extrabold">
+          <span>🔥</span>
+          <span id="headerStreakVal">0</span>
+        </div>
+
+        <button
+          id="soundToggleBtn"
+          type="button"
+          aria-label="Toggle Sound Effects"
+          class="btn-press flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-amber-200"
+        >
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN RESPONSIVE CONTAINER
+       ============================================================ -->
+  <main class="flex-1 w-full max-w-md mx-auto px-4 py-4 flex flex-col">
+
+    <!-- ==========================================================
+         SCREEN 1: HOME / WELCOME SCREEN
+         ========================================================== -->
+    <section id="homeScreen" class="animate-screen space-y-4 pb-6">
+
+      <!-- ANIMATED INDIAN EXPRESS / VANDE BHARAT HERO BANNER -->
+      <div class="glass-card rounded-3xl overflow-hidden relative border border-amber-400/30">
+        <!-- SVG Night Railway Scene -->
+        <div class="relative h-36 w-full bg-gradient-to-b from-[#070d1f] via-[#101c3d] to-[#1a294d] overflow-hidden">
+          <svg class="w-full h-full" viewBox="0 0 400 144" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <!-- Twinkling Stars -->
+            <circle cx="38" cy="22" r="1.5" fill="#fde68a" class="star-twinkle-1" />
+            <circle cx="95" cy="14" r="1.2" fill="#ffffff" class="star-twinkle-2" />
+            <circle cx="155" cy="28" r="1.8" fill="#fde68a" class="star-twinkle-3" />
+            <circle cx="220" cy="18" r="1.3" fill="#ffffff" class="star-twinkle-1" />
+            <circle cx="290" cy="26" r="1.6" fill="#fde68a" class="star-twinkle-2" />
+            <circle cx="355" cy="16" r="1.4" fill="#ffffff" class="star-twinkle-3" />
+            <circle cx="325" cy="40" r="1.1" fill="#93c5fd" class="star-twinkle-1" />
+
+            <!-- Crescent Moon -->
+            <circle cx="355" cy="36" r="10" fill="#fef3c7" opacity="0.9" />
+            <circle cx="359" cy="33" r="9" fill="#0d1734" />
+
+            <!-- Distant City Skyline Silhouette -->
+            <path d="M0 112 L0 88 L22 88 L22 72 L42 72 L42 94 L62 94 L62 66 L85 66 L85 90 L115 90 L115 76 L138 76 L138 96 L170 96 L170 68 L195 68 L195 92 L230 92 L230 78 L255 78 L255 96 L285 96 L285 62 L310 62 L310 86 L345 86 L345 74 L375 74 L375 94 L400 94 L400 112 Z" fill="#0b132b" opacity="0.65" />
+
+            <!-- Overhead Electric Catenary Poles & Wire -->
+            <line x1="0" y1="74" x2="400" y2="74" stroke="#64748b" stroke-width="0.8" opacity="0.6" />
+            <line x1="65" y1="68" x2="65" y2="122" stroke="#475569" stroke-width="2" />
+            <line x1="65" y1="72" x2="78" y2="72" stroke="#475569" stroke-width="1.5" />
+            <line x1="215" y1="68" x2="215" y2="122" stroke="#475569" stroke-width="2" />
+            <line x1="215" y1="72" x2="228" y2="72" stroke="#475569" stroke-width="1.5" />
+
+            <!-- Glowing Railway Signal Post -->
+            <rect x="364" y="64" width="3" height="58" fill="#64748b" />
+            <rect x="358" y="54" width="15" height="28" rx="4" fill="#1e293b" stroke="#475569" stroke-width="1" />
+            <circle cx="365.5" cy="61" r="3" fill="#334155" />
+            <circle cx="365.5" cy="69" r="3" fill="#f59e0b" opacity="0.4" />
+            <circle cx="365.5" cy="77" r="3.5" fill="#10b981" class="signal-glow" />
+
+            <!-- Animated Vande Bharat / Indian Express Train -->
+            <g class="train-glide">
+              <!-- Headlight Beam -->
+              <polygon points="244,107 315,96 315,120 244,114" fill="url(#headlightGrad)" opacity="0.45" />
+              <defs>
+                <linearGradient id="headlightGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Coach 1 (Rear) -->
+              <rect x="0" y="92" width="106" height="24" rx="4" fill="#f8fafc" />
+              <rect x="0" y="108" width="106" height="5" fill="#f97316" />
+              <rect x="0" y="113" width="106" height="3" fill="#1e3a8a" />
+              <!-- Windows -->
+              <rect x="8" y="97" width="14" height="7" rx="1.5" fill="#0f172a" />
+              <rect x="26" y="97" width="14" height="7" rx="1.5" fill="#0f172a" />
+              <rect x="44" y="97" width="14" height="7" rx="1.5" fill="#0f172a" />
+              <rect x="62" y="97" width="14" height="7" rx="1.5" fill="#0f172a" />
+              <rect x="80" y="97" width="14" height="7" rx="1.5" fill="#0f172a" />
+              <!-- Connector -->
+              <rect x="106" y="96" width="6" height="18" fill="#334155" />
+
+              <!-- Coach 2 (Engine / Aerodynamic Vande Bharat Nose) -->
+              <path d="M112 92 L220 92 Q238 92 246 108 L246 116 L112 116 Z" fill="#ffffff" />
+              <path d="M112 108 L244 108 L246 113 L112 113 Z" fill="#f97316" />
+              <path d="M112 113 L246 113 L246 116 L112 116 Z" fill="#1e3a8a" />
+              <!-- Windshield & Windows -->
+              <path d="M214 96 L232 96 Q239 98 242 104 L214 104 Z" fill="#0f172a" />
+              <rect x="120" y="97" width="15" height="7" rx="1.5" fill="#0f172a" />
+              <rect x="139" y="97" width="15" height="7" rx="1.5" fill="#0f172a" />
+              <rect x="158" y="97" width="15" height="7" rx="1.5" fill="#0f172a" />
+              <rect x="177" y="97" width="15" height="7" rx="1.5" fill="#0f172a" />
+              <rect x="196" y="97" width="13" height="7" rx="1.5" fill="#0f172a" />
+              <!-- Pantograph -->
+              <polyline points="148,92 156,82 146,74 164,74" fill="none" stroke="#94a3b8" stroke-width="1.5" />
+              <!-- Headlight -->
+              <circle cx="243" cy="110" r="2.2" fill="#fef08a" />
+              <!-- Wheels -->
+              <circle cx="22" cy="118" r="3" fill="#475569" />
+              <circle cx="38" cy="118" r="3" fill="#475569" />
+              <circle cx="86" cy="118" r="3" fill="#475569" />
+              <circle cx="132" cy="118" r="3" fill="#475569" />
+              <circle cx="212" cy="118" r="3" fill="#475569" />
+              <circle cx="228" cy="118" r="3" fill="#475569" />
+            </g>
+
+            <!-- Railway Track & Sleepers -->
+            <rect x="0" y="120" width="400" height="3" fill="#94a3b8" />
+            <rect x="0" y="123" width="400" height="21" fill="#0f172a" />
+            <line x1="0" y1="126" x2="400" y2="126" stroke="#334155" stroke-width="3" stroke-dasharray="8 8" />
+          </svg>
+
+          <!-- Overlay Special Edition Tag -->
+          <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0b132b]/80 border border-amber-400/40 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[10px] font-bold tracking-wide text-amber-300 uppercase">RRB Updates Special Edition</span>
+          </div>
+        </div>
+
+        <!-- Title & Developer Credit Banner -->
+        <div class="p-4 text-center space-y-2.5 bg-gradient-to-b from-[#162040]/90 to-[#0e1730]/95">
+          <div>
+            <h2 class="font-display text-xl font-extrabold text-white tracking-tight">
+              🚆 RAILWAY EXPRESS
+            </h2>
+            <p class="text-xs text-slate-300 font-medium mt-0.5">
+              RRB NTPC &amp; ALP डेली मास्टरी क्विझ गेम (46+ Real PYQs)
+            </p>
+          </div>
+
+          <!-- CRITICAL BRANDING: Sleek Developer Credit Badge -->
+          <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 border border-amber-400/45 shadow-inner">
+            <span class="text-xs">⚡</span>
+            <span class="text-xs font-extrabold tracking-wide dev-badge-text">
+              Developed by Er Onkar Dhuri
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAYER PROFILE & RANK CARD -->
+      <div class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="profileRankEmoji" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-500/20 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">
+              🧢
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h3 id="profileNameDisplay" class="text-base font-extrabold text-white truncate">Aspirant</h3>
+                <button id="editNameBtn" type="button" title="नाव बदला" class="text-xs px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 font-semibold">
+                  ✏️ Edit
+                </button>
+              </div>
+              <p id="profileRankTitle" class="text-xs font-bold text-emerald-400 truncate">Apprentice (अ‍ॅप्रेंटिस)</p>
+            </div>
+          </div>
+
+          <!-- XP Pill -->
+          <div class="text-right shrink-0 bg-[#0b132b]/70 border border-amber-400/30 px-3 py-1.5 rounded-2xl">
+            <p class="text-[10px] font-semibold text-slate-400 leading-none">TOTAL XP</p>
+            <p id="profileXpVal" class="text-sm font-extrabold text-amber-400 mt-0.5 tabular-nums">0 XP</p>
+          </div>
+        </div>
+
+        <!-- Inline Editable Name Box (Hidden by default) -->
+        <div id="editNameBox" class="hidden flex items-center gap-2 pt-1">
+          <input
+            id="nameInputField"
+            type="text"
+            maxlength="24"
+            placeholder="तुमचं नाव लिहा..."
+            class="flex-1 px-3 py-2 rounded-xl bg-[#0b132b] border border-amber-400/50 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-amber-400/40"
+          />
+          <button id="saveNameBtn" type="button" class="btn-press px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-[#0b132b] font-extrabold text-xs">
+            Save
+          </button>
+        </div>
+
+        <!-- Mini Stats Row -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="glass-soft rounded-2xl py-2 px-1">
+            <p class="text-[10px] text-slate-400 font-semibold">डेली स्ट्रीक</p>
+            <p class="text-sm font-extrabold text-orange-400 mt-0.5">🔥 <span id="profileStreakVal">0</span> दिवस</p>
+          </div>
+          <div class="glass-soft rounded-2xl py-2 px-1">
+            <p class="text-[10px] text-slate-400 font-semibold">बेस्ट कॉम्बो</p>
+            <p class="text-sm font-extrabold text-amber-300 mt-0.5">⚡ <span id="profileComboVal">0</span>x</p>
+          </div>
+          <div class="glass-soft rounded-2xl py-2 px-1">
+            <p class="text-[10px] text-slate-400 font-semibold">अचूकता</p>
+            <p class="text-sm font-extrabold text-emerald-400 mt-0.5">🎯 <span id="profileAccVal">0%</span></p>
+          </div>
+        </div>
+
+        <!-- Unlocked Badges Strip -->
+        <div id="badgesStrip" class="flex flex-wrap gap-1.5 pt-0.5">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- MODE 1: DAILY CHALLENGE CARD -->
+      <div class="rounded-3xl p-4 bg-gradient-to-br from-orange-500/20 via-amber-500/15 to-[#1c2541] border border-amber-400/50 shadow-xl relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-400/40 text-orange-200 text-[10px] font-extrabold mb-1.5">
+              <span>🔥</span>
+              <span id="dailyDateLabel">आजचा खास चॅलेंज</span>
+            </div>
+            <h3 class="text-base font-extrabold text-white">रोजचा चॅलेंज (Daily Challenge)</h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              रोज १० ताजे मिक्स PYQs! पूर्ण करा आणि तुमची 🔥 Streak वाढवा.
+            </p>
+          </div>
+          <div id="dailyStatusBadge" class="shrink-0 px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400/40 text-[11px] font-extrabold text-amber-300">
+            NEW
+          </div>
+        </div>
+
+        <button
+          id="startDailyBtn"
+          type="button"
+          class="btn-press mt-3.5 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-[#0b132b] font-extrabold text-sm shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2"
+        >
+          <span>🚆 आजचा चॅलेंज खेळा (10 Qs)</span>
+        </button>
+      </div>
+
+      <!-- MODE 2: RAILWAY JOURNEY MODE (5 UNLOCKABLE STATIONS) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <h3 class="text-sm font-extrabold text-white flex items-center gap-1.5">
+              <span>🗺️</span>
+              <span>रेल्वे प्रवास (5 Stations)</span>
+            </h3>
+            <p class="text-[11px] text-slate-400">50%+ स्कोर करून पुढचं स्टेशन अनलॉक करा</p>
+          </div>
+
+          <!-- Practice / Unlock All Toggle -->
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-white/5 border border-white/10 px-2.5 py-1.5 rounded-xl">
+            <input id="unlockAllToggle" type="checkbox" class="accent-amber-400 w-3.5 h-3.5 rounded" />
+            <span class="text-[10px] font-bold text-slate-300">Unlock All</span>
+          </label>
+        </div>
+
+        <!-- Stations List Container -->
+        <div id="stationsList" class="space-y-2.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==========================================================
+         SCREEN 2: GAMEPLAY QUIZ SCREEN
+         ========================================================== -->
+    <section id="quizScreen" class="hidden animate-screen flex-1 flex flex-col space-y-3.5 pb-4">
+
+      <!-- TOP ANIMATED MINI RAILWAY TRACK PROGRESS BAR -->
+      <div class="glass-card rounded-2xl p-3.5 space-y-3">
+        <!-- Row 1: Mode Title, Live Score, Combo Badge, Timer -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p id="quizModeTitle" class="text-[11px] font-bold text-amber-300 truncate">Station 1</p>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-xs font-extrabold text-white">
+                प्रश्न <span id="qIndexDisplay">1/8</span>
+              </span>
+              <span class="text-xs font-extrabold text-emerald-400 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-lg tabular-nums">
+                स्कोर: <span id="liveScoreDisplay">0.00</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Combo Badge (Visible on 3+ Streak) -->
+          <div id="comboBadge" class="hidden combo-pulse px-2.5 py-1 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-[#0b132b] text-[11px] font-extrabold shadow-lg shadow-orange-500/30 shrink-0">
+            🔥 <span id="comboCountVal">3</span>x COMBO!
+          </div>
+
+          <!-- Timer Pill -->
+          <div id="timerPill" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b132b] border border-amber-400/40 shrink-0">
+            <span id="timerIcon" class="text-xs">⏱️</span>
+            <span id="timerVal" class="text-sm font-extrabold text-amber-300 tabular-nums">25s</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Visual Countdown Bar -->
+        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="timerProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500 rounded-full transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+        </div>
+
+        <!-- Row 3: Animated Mini Railway Track with Moving Train & Signal Dots -->
+        <div class="relative pt-4 pb-1 px-2">
+          <!-- Miniature Moving Train Icon -->
+          <div
+            id="miniTrainIcon"
+            class="absolute top-0 -translate-x-1/2 transition-all duration-500 ease-out text-sm select-none drop-shadow"
+            style="left: 0%;"
+          >
+            🚆
+          </div>
+          <!-- Track Rail Line -->
+          <div class="relative h-1 bg-slate-600/70 rounded-full flex items-center justify-between" id="trackDotsContainer">
+            <!-- Station signal dots injected dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTION CARD -->
+      <div id="questionCard" class="glass-card rounded-3xl p-5 border border-white/15 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span id="examBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-extrabold">
+            📌 RRB NTPC PYQ
+          </span>
+          <span id="answerStatusPill" class="hidden text-[11px] font-extrabold px-2.5 py-1 rounded-lg"></span>
+        </div>
+
+        <h2 id="questionText" class="text-[17px] font-bold text-white leading-relaxed">
+          <!-- Question injected via JS -->
+        </h2>
+      </div>
+
+      <!-- 4 OPTION BUTTONS -->
+      <div id="optionsList" class="space-y-2.5">
+        <!-- Options injected via JS -->
+      </div>
+
+      <!-- 3 LIFELINES BAR -->
+      <div id="lifelinesBar" class="grid grid-cols-3 gap-2 pt-1">
+        <button
+          id="lifeline5050"
+          type="button"
+          class="btn-press py-2.5 px-2 rounded-2xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold flex flex-col items-center justify-center gap-0.5"
+        >
+          <span>✂️ 50-50</span>
+          <span class="text-[9px] text-indigo-300 font-semibold">२ पर्याय हटवा</span>
+        </button>
+
+        <button
+          id="lifelineFreeze"
+          type="button"
+          class="btn-press py-2.5 px-2 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-extrabold flex flex-col items-center justify-center gap-0.5"
+        >
+          <span>⏸️ Freeze</span>
+          <span class="text-[9px] text-sky-300 font-semibold">टायमर थांबवा</span>
+        </button>
+
+        <button
+          id="lifelineSkip"
+          type="button"
+          class="btn-press py-2.5 px-2 rounded-2xl bg-slate-500/25 hover:bg-slate-500/35 border border-slate-400/40 text-slate-200 text-xs font-extrabold flex flex-col items-center justify-center gap-0.5"
+        >
+          <span>⏭️ Skip</span>
+          <span class="text-[9px] text-slate-300 font-semibold">0 Negative</span>
+        </button>
+      </div>
+
+      <!-- EXPLANATION + NEXT BUTTON (Revealed after answer/skip/timeout) -->
+      <div id="explanationBox" class="hidden animate-screen space-y-3">
+        <div class="rounded-2xl p-4 bg-emerald-950/50 border border-emerald-400/35">
+          <p class="text-[11px] font-extrabold text-emerald-300 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+            <span>💡</span>
+            <span>स्पष्टीकरण (Explanation)</span>
+          </p>
+          <p id="explanationText" class="text-sm text-slate-100 leading-relaxed font-medium"></p>
+        </div>
+
+        <button
+          id="nextQuestionBtn"
+          type="button"
+          class="btn-press w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-[#0b132b] font-extrabold text-base shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2"
+        >
+          <span id="nextQuestionBtnText">पुढचा प्रश्न ➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SCREEN 3: RAILWAY TICKET SCORECARD & RESULTS SCREEN
+         ========================================================== -->
+    <section id="resultScreen" class="hidden animate-screen space-y-4 pb-8">
+
+      <!-- RAILWAY TICKET / CERTIFICATE SCORECARD -->
+      <div class="ticket-card rounded-3xl overflow-hidden">
+        <!-- Ticket Side Notches -->
+        <div class="ticket-notch-left"></div>
+        <div class="ticket-notch-right"></div>
+
+        <!-- Top Ticket Header -->
+        <div class="px-5 py-4 bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-amber-500/20 border-b border-amber-400/30 flex items-center justify-between">
+          <div>
+            <p class="font-display text-xs font-extrabold text-amber-400 tracking-wider uppercase">🚆 RAILWAY EXPRESS PASS</p>
+            <p id="resModeLabel" class="text-[11px] font-semibold text-slate-300 mt-0.5">Station 1</p>
+          </div>
+          <div id="resPassBadge" class="px-3 py-1 rounded-full text-[11px] font-extrabold">
+            CLEARED ✅
+          </div>
+        </div>
+
+        <!-- Middle Player & Stars -->
+        <div class="px-5 pt-5 pb-4 text-center">
+          <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">PASSENGER / ASPIRANT</p>
+          <h2 id="resPlayerName" class="text-xl font-extrabold text-white mt-0.5 truncate"></h2>
+          <p id="resRankTitle" class="text-xs font-bold text-emerald-400 mt-0.5"></p>
+
+          <!-- Stars Earned -->
+          <div id="resStarsRow" class="flex items-center justify-center gap-2 my-3 text-3xl">
+            <span>⭐</span><span>⭐</span><span>⭐</span>
+          </div>
+
+          <!-- Score & Accuracy Big Cards -->
+          <div class="grid grid-cols-2 gap-3 mt-3">
+            <div class="bg-[#0b132b]/75 border border-white/10 rounded-2xl p-3">
+              <p class="text-[10px] font-semibold text-slate-400 uppercase">अंतिम स्कोर (-0.33 सह)</p>
+              <p class="text-2xl font-extrabold text-amber-400 mt-1 tabular-nums">
+                <span id="resFinalScore">0.00</span><span id="resMaxScore" class="text-sm text-slate-400 font-bold"> / 10</span>
+              </p>
+            </div>
+            <div class="bg-[#0b132b]/75 border border-white/10 rounded-2xl p-3">
+              <p class="text-[10px] font-semibold text-slate-400 uppercase">अचूकता (Accuracy)</p>
+              <p id="resAccuracy" class="text-2xl font-extrabold text-emerald-400 mt-1 tabular-nums">0%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perforated Divider -->
+        <div class="border-t-2 border-dashed border-amber-400/35 mx-4"></div>
+
+        <!-- Bottom Breakdown -->
+        <div class="px-5 py-4 space-y-3">
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-emerald-500/15 border border-emerald-400/30 rounded-xl py-2">
+              <p class="text-[10px] text-emerald-300 font-bold">✅ बरोबर</p>
+              <p id="resCorrect" class="text-sm font-extrabold text-white tabular-nums mt-0.5">0</p>
+            </div>
+            <div class="bg-rose-500/15 border border-rose-400/30 rounded-xl py-2">
+              <p class="text-[10px] text-rose-300 font-bold">❌ चुकीचे</p>
+              <p id="resWrong" class="text-sm font-extrabold text-white tabular-nums mt-0.5">0</p>
+            </div>
+            <div class="bg-slate-500/20 border border-slate-400/30 rounded-xl py-2">
+              <p class="text-[10px] text-slate-300 font-bold">⏭️ Skip</p>
+              <p id="resSkipped" class="text-sm font-extrabold text-white tabular-nums mt-0.5">0</p>
+            </div>
+            <div class="bg-orange-500/15 border border-orange-400/30 rounded-xl py-2">
+              <p class="text-[10px] text-orange-300 font-bold">🔥 Streak</p>
+              <p id="resBestStreak" class="text-sm font-extrabold text-white tabular-nums mt-0.5">0</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] bg-white/5 rounded-xl px-3 py-2 border border-white/10">
+            <span class="text-slate-300 font-semibold">मिळालेले XP:</span>
+            <span id="resXpEarned" class="font-extrabold text-amber-300">+0 XP</span>
+          </div>
+
+          <!-- Mandatory Developer Footer on Ticket -->
+          <div class="text-center pt-1">
+            <p class="text-[11px] font-extrabold dev-badge-text">
+              Developed by Er Onkar Dhuri • RRB Updates Special Edition
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="space-y-2.5">
+        <button
+          id="whatsappShareBtn"
+          type="button"
+          class="btn-press w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2"
+        >
+          <span>📤 WhatsApp वर स्कोर शेअर करा</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="copyScoreBtn"
+            type="button"
+            class="btn-press py-3 px-4 rounded-2xl glass-card hover:bg-white/10 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5"
+          >
+            <span>📋 Copy Score</span>
+          </button>
+
+          <button
+            id="nextLevelBtn"
+            type="button"
+            class="hidden btn-press py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-[#0b132b] font-extrabold text-xs flex items-center justify-center gap-1.5"
+          >
+            <span>पुढचे स्टेशन ➔</span>
+          </button>
+
+          <button
+            id="playAgainBtn"
+            type="button"
+            class="btn-press py-3 px-4 rounded-2xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-300 font-extrabold text-xs flex items-center justify-center gap-1.5"
+          >
+            <span>🔄 पुन्हा खेळा</span>
+          </button>
+        </div>
+
+        <button
+          id="backHomeBtn"
+          type="button"
+          class="btn-press w-full py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5"
+        >
+          <span>🏠 होम स्क्रीनवर जा (Home)</span>
+        </button>
+      </div>
+
+      <!-- EXPANDABLE REVIEW ANSWERS SECTION -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <button
+          id="toggleReviewBtn"
+          type="button"
+          class="w-full px-4 py-3.5 flex items-center justify-between text-left font-bold text-white hover:bg-white/5 transition"
+        >
+          <span class="flex items-center gap-2 text-sm">
+            <span>📖</span>
+            <span>सर्व उत्तरे तपासा (Review Answers)</span>
+          </span>
+          <span id="reviewArrow" class="text-amber-400 transition-transform duration-200">▼</span>
+        </button>
+
+        <div id="reviewContainer" class="hidden border-t border-white/10 divide-y divide-white/10">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- NON-BLOCKING TOAST NOTIFICATION (No alert/confirm) -->
+  <div
+    id="toastEl"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[90%] max-w-xs"
+  >
+    <div class="bg-[#1c2541] text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-2xl border border-amber-400/60 text-center">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       GAME ENGINE, AUDIO SYNTHESIZER, 46+ PYQ BANK & CONFETTI
+       ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. AUTHENTIC 46-QUESTION RRB NTPC & ALP PYQ DATABASE
+            Organized across 5 themed Stations (100% Fact-Checked)
+         ============================================================ */
+      const LEVELS = [
+        {
+          id: 1,
+          name: 'Station 1 — Ticket Clerk',
+          subtitle: 'Static GK & Railway GK',
+          icon: '🎫',
+          questionCount: 8,
+          questions: [
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'भारतातील सर्वात मोठे नदीवरील बेट (Largest River Island) कोणते आहे?',
+              options: ['श्रीरंगम (Srirangam)', 'माजुली (Majuli)', 'भवानी बेट', 'उमानंदा'],
+              correct: 1,
+              exp: 'आसाममधील ब्रह्मपुत्रा नदीवरील माजुली हे जगातील सर्वात मोठे नदीवरील बेट आहे.'
+            },
+            {
+              badge: 'Most Repeated',
+              q: 'भारतातील पहिली प्रवासी रेल्वे (First Passenger Train) कोणत्या वर्षी धावली?',
+              options: ['1850', '1853', '1857', '1861'],
+              correct: 1,
+              exp: '१६ एप्रिल १८५३ रोजी मुंबई (बोरीबंदर) ते ठाणे दरम्यान भारतातील पहिली रेल्वे धावली.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'भारतातील कोणत्या राज्यात सर्वात मोठे रेल्वे नेटवर्क (Longest Railway Network) आहे?',
+              options: ['महाराष्ट्र', 'राजस्थान', 'उत्तर प्रदेश', 'मध्य प्रदेश'],
+              correct: 2,
+              exp: 'उत्तर प्रदेशमध्ये भारतातील सर्वाधिक लांबीचे रेल्वे जाळे आहे.'
+            },
+            {
+              badge: 'RRB Railway GK',
+              q: 'भारतीय रेल्वेचा सर्वात लांब रेल्वे प्लॅटफॉर्म (Longest Railway Platform) कोठे आहे?',
+              options: ['गोरखपूर', 'खरगपूर', 'हुबळी (Hubballi)', 'कोल्लम'],
+              correct: 2,
+              exp: 'कर्नाटकमधील श्री सिद्धारूढ स्वामीजी हुबळी स्टेशनचा प्लॅटफॉर्म (1,507 मीटर) जगातील सर्वात लांब आहे.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'भारतातील पहिली ' + 'वंदे भारत एक्सप्रेस' + ' (Vande Bharat Express) कोणत्या दोन शहरांदरम्यान धावली?',
+              options: ['मुंबई - अहमदाबाद', 'नवी दिल्ली - वाराणसी', 'चेन्नई - म्हैसूर', 'दिल्ली - कटरा'],
+              correct: 1,
+              exp: 'फेब्रुवारी २०१९ मध्ये नवी दिल्ली ते वाराणसी दरम्यान पहिली वंदे भारत एक्सप्रेस सुरू झाली.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'खालीलपैकी कोणत्या भारतीय राज्याची सीमा बांगलादेश आणि भूतान या दोन्ही देशांना लागते?',
+              options: ['बिहार', 'सिक्कीम', 'पश्चिम बंगाल', 'त्रिपुरा'],
+              correct: 2,
+              exp: 'पश्चिम बंगाल आणि आसाम या दोन राज्यांच्या सीमा बांगलादेश व भूतान दोन्ही देशांना लागतात.'
+            },
+            {
+              badge: 'Most Repeated',
+              q: 'मध्य रेल्वेचे (Central Railway) मुख्यालय कोठे आहे?',
+              options: ['पुणे', 'नागपूर', 'मुंबई (CSMT)', 'भुसावळ'],
+              correct: 2,
+              exp: 'मध्य रेल्वेचे मुख्यालय छत्रपती शिवाजी महाराज टर्मिनस (CSMT), मुंबई येथे आहे.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'काझीरंगा राष्ट्रीय उद्यान (Kaziranga National Park) कोणत्या प्राण्यासाठी प्रसिद्ध आहे?',
+              options: ['बंगाल वाघ', 'एकशिंगी गेंडा', 'आशियाई सिंह', 'हत्ती'],
+              correct: 1,
+              exp: 'आसाममधील काझीरंगा राष्ट्रीय उद्यान एकशिंगी गेंड्यासाठी (One-horned Rhino) प्रसिद्ध आहे.'
+            },
+            {
+              badge: 'RRB Static GK',
+              q: 'भारतातील सर्वात लांब धरण (Longest Dam) कोणते आहे?',
+              options: ['भाक्रा नांगल', 'हिराकुड धरण', 'तेहरी धरण', 'नागार्जुन सागर'],
+              correct: 1,
+              exp: 'ओडिशामधील महानदीवरील हिराकुड धरण हे भारतातील सर्वात लांब धरण आहे.'
+            }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Station 2 — Science Express',
+          subtitle: 'Physics, Chemistry & Bio PYQs',
+          icon: '🧪',
+          questionCount: 8,
+          questions: [
+            {
+              badge: 'Most Repeated',
+              q: 'रक्त गोठण्यासाठी (Blood Clotting) कोणते जीवनसत्व (Vitamin) आवश्यक असते?',
+              options: ['Vitamin A', 'Vitamin C', 'Vitamin D', 'Vitamin K'],
+              correct: 3,
+              exp: 'Vitamin K रक्त गोठण्यास मदत करते; याच्या कमतरतेमुळे रक्तस्त्राव लवकर थांबत नाही.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'धोब्याचा सोडा (Washing Soda) याचे रासायनिक सूत्र काय आहे?',
+              options: ['NaHCO₃', 'Na₂CO₃ · 10H₂O', 'NaCl', 'CaOCl₂'],
+              correct: 1,
+              exp: 'सोडियम कार्बोनेट डेकाहायड्रेट (Na₂CO₃ · 10H₂O) याला धोब्याचा सोडा म्हणतात.'
+            },
+            {
+              badge: 'RRB ALP PYQ',
+              q: 'सामान्य तापमानाला (Room Temperature) कोणता धातू द्रव अवस्थेत असतो?',
+              options: ['सोडियम', 'पारा (Mercury)', 'लिथियम', 'तांबे'],
+              correct: 1,
+              exp: 'पारा (Mercury - Hg) हा सामान्य तापमानाला द्रव अवस्थेत असणारा एकमेव धातू आहे.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'मानवी रक्ताचा pH साधारण किती असतो?',
+              options: ['6.4', '7.0', '7.4', '8.2'],
+              correct: 2,
+              exp: 'मानवी रक्त सौम्य अल्कधर्मी (Slightly Alkaline) असून त्याचा pH 7.35 ते 7.45 (साधारण 7.4) असतो.'
+            },
+            {
+              badge: 'RRB ALP PYQ',
+              q: 'ध्वनीची तीव्रता (Loudness of Sound) मोजण्याचे एकक कोणते?',
+              options: ['हर्ट्झ (Hz)', 'डेसिबल (dB)', 'वॅट (W)', 'ज्यूल (J)'],
+              correct: 1,
+              exp: 'ध्वनीची तीव्रता डेसिबल (Decibel) मध्ये, तर वारंवारता (Frequency) हर्ट्झमध्ये मोजतात.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'गव्हाचे (Wheat) शास्त्रीय नाव काय आहे?',
+              options: ['Oryza sativa', 'Triticum aestivum', 'Zea mays', 'Mangifera indica'],
+              correct: 1,
+              exp: 'गव्हाचे शास्त्रीय नाव Triticum aestivum असून तांदळाचे Oryza sativa आहे.'
+            },
+            {
+              badge: 'Most Repeated',
+              q: 'कोणत्या जीवनसत्त्वाच्या कमतरतेमुळे रातांधळेपणा (Night Blindness) होतो?',
+              options: ['Vitamin A', 'Vitamin B1', 'Vitamin C', 'Vitamin D'],
+              correct: 0,
+              exp: 'Vitamin A (रेटिनॉल) च्या कमतरतेमुळे रातांधळेपणा हा डोळ्यांचा विकार होतो.'
+            },
+            {
+              badge: 'RRB ALP PYQ',
+              q: 'मानवी शरीरातील सर्वात मोठी ग्रंथी (Largest Gland) कोणती आहे?',
+              options: ['स्वादुपिंड (Pancreas)', 'यकृत (Liver)', 'थायरॉइड', 'पिट्युटरी'],
+              correct: 1,
+              exp: 'यकृत (Liver) ही मानवी शरीरातील सर्वात मोठी ग्रंथी असून ती पित्तरस तयार करते.'
+            },
+            {
+              badge: 'RRB Science PYQ',
+              q: 'विद्युत रोधाचे (Electrical Resistance) SI एकक कोणते आहे?',
+              options: ['अ‍ॅम्पियर', 'व्होल्ट', 'ओहम (Ohm)', 'कुलोम'],
+              correct: 2,
+              exp: 'विद्युत रोधाचे SI एकक ओहम (Ω) आहे.'
+            }
+          ]
+        },
+        {
+          id: 3,
+          name: 'Station 3 — History & Polity',
+          subtitle: 'History & Constitution PYQs',
+          icon: '📜',
+          questionCount: 8,
+          questions: [
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'लोकसभेच्या पहिल्या महिला सभापती (First Female Lok Sabha Speaker) कोण होत्या?',
+              options: ['सुमित्रा महाजन', 'सुषमा स्वराज', 'मीरा कुमार', 'सरोजिनी नायडू'],
+              correct: 2,
+              exp: 'मीरा कुमार या २००९ ते २०१४ दरम्यान लोकसभेच्या पहिल्या महिला सभापती होत्या.'
+            },
+            {
+              badge: 'Most Repeated',
+              q: 'भारतीय राज्यघटनेच्या कोणत्या कलमात अस्पृश्यता निवारण (Abolition of Untouchability) दिले आहे?',
+              options: ['कलम 14', 'कलम 17', 'कलम 21', 'कलम 32'],
+              correct: 1,
+              exp: 'भारतीय राज्यघटनेच्या कलम १७ नुसार अस्पृश्यता पाळणे कायदेशीर गुन्हा आहे.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'भारतातील पहिली जनगणना (First Census - 1872) कोणाच्या काळात झाली?',
+              options: ['लॉर्ड डलहौसी', 'लॉर्ड मेयो', 'लॉर्ड रिपन', 'लॉर्ड कर्झन'],
+              correct: 1,
+              exp: '१८७२ मध्ये लॉर्ड मेयोच्या काळात पहिली जनगणना झाली (नियमित जनगणना १८८१, लॉर्ड रिपन).'
+            },
+            {
+              badge: 'Most Repeated',
+              q: 'डॉ. बाबासाहेब आंबेडकरांनी राज्यघटनेच्या कोणत्या कलमाला "घटनेचा आत्मा" (Heart & Soul) म्हटले आहे?',
+              options: ['कलम 19', 'कलम 21', 'कलम 32', 'कलम 44'],
+              correct: 2,
+              exp: 'कलम ३२ (घटनात्मक उपाययोजनांचा हक्क) याला डॉ. आंबेडकरांनी घटनेचा आत्मा म्हटले आहे.'
+            },
+            {
+              badge: 'RRB NTPC PYQ',
+              q: 'प्राचीन भारतातील वलभी (Valabhi) हे कोणत्या राजवंशाची राजधानी होती?',
+              options: ['मौर्य वंश', 'मैत्रक वंश (Maitraka)', 'गुप्त वंश', 'चोल वंश'],
+              correct: 1,
+              exp: 'गुजरातमधील वलभी ही मैत्रक वंशाची राजधानी आणि प्रसिद्ध विद्यापीठ होते.'
+            },
+            {
+              badge: 'RRB History PYQ',
+              q: '१८५७ च्या उठावाची सुरुवात १० मे १८५७ रोजी कोठून झाली?',
+              options: ['झाशी', 'कानपूर', 'मेरठ (Meerut)', 'दिल्ली'],
+              correct: 2,
+              exp: '१० मे १८५७ रोजी उत्तर प्रदेशातील मेरठ छावणीतून उठावाची ठिणगी पडली.'
+            },
+            {
+              badge: 'RRB Polity PYQ',
+              q: 'भारताच्या राष्ट्रपती पदासाठी किमान वयोमर्यादा (Minimum Age) किती वर्षे आहे?',
+              options: ['25 वर्षे', '30 वर्षे', '35 वर्षे', '40 वर्षे'],
+              correct: 2,
+              exp: 'राष्ट्रपती, उपराष्ट्रपती व राज्यपाल पदासाठी किमान ३५ वर्षे वय आवश्यक असते.'
+            },
+            {
+              badge: 'RRB History PYQ',
+              q: 'बंगालची फाळणी (Partition of Bengal - 1905) कोणी केली होती?',
+              options: ['लॉर्ड कर्झन', 'लॉर्ड कॅनिंग', 'लॉर्ड माउंटबॅटन', 'लॉर्ड हार्डिंग'],
+              correct: 0,
+              exp: '१९०५ मध्ये लॉर्ड कर्झनने बंगालची फाळणी केली, जी १९११ मध्ये रद्द करण्यात आली.'
+            },
+            {
+              badge: 'RRB Polity PYQ',
+              q: 'भारतीय राज्यघटनेत मूलभूत कर्तव्ये (Fundamental Duties) कोणत्या देशाकडून घेतली आहेत?',
+              options: ['अमेरिका (USA)', 'रशिया (USSR)', 'ब्रिटन (UK)', 'आयर्लंड'],
+              correct: 1,
+              exp: '४२ व्या घटनादुरुस्तीने (१९७६) रशियाच्या (USSR) घटनेतून मूलभूत कर्तव्ये घेतली गेली.'
+            }
+          ]
+        },
+        {
+          id: 4,
+          name: 'Station 4 — Maths & Reasoning',
+          subtitle: 'Superfast Calculation & Logic',
+          icon: '🧮',
+          questionCount: 8,
+          questions: [
+            {
+              badge: 'RRB Maths PYQ',
+              q: 'एका वस्तूची खरेदी किंमत ₹500 आहे आणि ती ₹600 ला विकली, तर शेकडा नफा (Profit %) किती?',
+              options: ['15%', '20%', '25%', '10%'],
+              correct: 1,
+              exp: 'नफा = ₹100; शेकडा नफा = (100 / 500) × 100 = 20%.'
+            },
+            {
+              badge: 'RRB Train Problem',
+              q: 'एका रेल्वेचा वेग 72 km/h आहे, तर तो वेग m/s (मीटर प्रति सेकंद) मध्ये किती होईल?',
+              options: ['15 m/s', '18 m/s', '20 m/s', '25 m/s'],
+              correct: 2,
+              exp: 'km/h चे m/s करण्यासाठी 5/18 ने गुणतात: 72 × (5/18) = 20 m/s.'
+            },
+            {
+              badge: 'RRB Reasoning PYQ',
+              q: 'एका सांकेतिक भाषेत CAT = 24 असेल, तर DOG = किती?',
+              options: ['24', '26', '28', '30'],
+              correct: 1,
+              exp: 'अक्षरांची बेरीज: C(3)+A(1)+T(20)=24; तसेच D(4)+O(15)+G(7)=26.'
+            },
+            {
+              badge: 'RRB Maths PYQ',
+              q: '180 मीटर लांबीची ट्रेन 54 km/h वेगाने एका खांबाला किती सेकंदात ओलांडेल?',
+              options: ['10 सेकंद', '12 सेकंद', '15 सेकंद', '18 सेकंद'],
+              correct: 1,
+              exp: 'वेग = 54 × (5/18) = 15 m/s; वेळ = अंतर / वेग = 180 / 15 = 12 सेकंद.'
+            },
+            {
+              badge: 'RRB Reasoning PYQ',
+              q: 'संख्या मालिका पूर्ण करा (Number Series): 2, 6, 12, 20, 30, ?',
+              options: ['38', '40', '42', '44'],
+              correct: 2,
+              exp: 'फरक अनुक्रमे +4, +6, +8, +10, +12 असा वाढतो: 30 + 12 = 42.'
+            },
+            {
+              badge: 'RRB Maths PYQ',
+              q: '₹2000 चे द.सा.द.शे. 5% दराने 3 वर्षांचे सरळव्याज (Simple Interest) किती होईल?',
+              options: ['₹250', '₹300', '₹350', '₹400'],
+              correct: 1,
+              exp: 'सरळव्याज = (P × R × T) / 100 = (2000 × 5 × 3) / 100 = ₹300.'
+            },
+            {
+              badge: 'RRB Maths PYQ',
+              q: 'A एक काम 10 दिवसांत करतो आणि B तेच काम 15 दिवसांत करतो, तर दोघे मिळून ते काम किती दिवसांत करतील?',
+              options: ['5 दिवस', '6 दिवस', '8 दिवस', '12 दिवस'],
+              correct: 1,
+              exp: 'एकत्रित दिवस = (10 × 15) / (10 + 15) = 150 / 25 = 6 दिवस.'
+            },
+            {
+              badge: 'RRB Maths PYQ',
+              q: '₹500 ही रक्कम A आणि B मध्ये 2 : 3 या प्रमाणात वाटल्यास B चा वाटा किती असेल?',
+              options: ['₹200', '₹250', '₹300', '₹350'],
+              correct: 2,
+              exp: 'एकूण भाग = 2+3 = 5; B चा वाटा = (3 / 5) × 500 = ₹300.'
+            },
+            {
+              badge: 'RRB Reasoning PYQ',
+              q: '10, 20, 30, 40 आणि 50 या पाच संख्यांची सरासरी (Average) किती?',
+              options: ['25', '30', '35', '40'],
+              correct: 1,
+              exp: 'क्रमवार समान फरक असलेल्या संख्यांची सरासरी मधली संख्या असते = 30.'
+            }
+          ]
+        },
+        {
+          id: 5,
+          name: 'Station 5 — Station Master Boss',
+          subtitle: 'Hard Mixed CBT-2 & ALP PYQs',
+          icon: '👑',
+          questionCount: 10,
+          questions: [
+            {
+              badge: 'RRB ALP CBT-2',
+              q: 'अडकित्ता (Nutcracker) आणि एकचाकी हातगाडी (Wheelbarrow) हे कोणत्या वर्गातील तरफेचे (Lever) उदाहरण आहे?',
+              options: ['Class 1 Lever', 'Class 2 Lever', 'Class 3 Lever', 'वरीलपैकी नाही'],
+              correct: 1,
+              exp: 'Class 2 Lever मध्ये भार (Load) मध्यभागी असतो—उदा. अडकित्ता व हातगाडी.'
+            },
+            {
+              badge: 'RRB ALP CBT-2',
+              q: '१ युनिट वीज (1 kWh) म्हणजे किती ज्यूल (Joules) ऊर्जा होते?',
+              options: ['3.6 × 10⁵ J', '3.6 × 10⁶ J', '3.6 × 10⁷ J', '1000 J'],
+              correct: 1,
+              exp: '1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ ज्यूल ऊर्जा.'
+            },
+            {
+              badge: 'RRB ALP Safety',
+              q: 'कारखान्यात मनाई चिन्ह (Prohibition Sign - उदा. No Smoking) कोणत्या आकारात व रंगात असते?',
+              options: ['त्रिकोणी, पिवळा रंग', 'गोलाकार, लाल बॉर्डर व क्रॉस बार', 'चौकोनी, हिरवा रंग', 'गोलाकार, निळा रंग'],
+              correct: 1,
+              exp: 'Prohibition Sign गोलाकार असून त्याला लाल बॉर्डर व मधोमध लाल तिरकी रेषा (Crossbar) असते.'
+            },
+            {
+              badge: 'RRB ALP CBT-2',
+              q: 'सेल्सिअस (°C) आणि फॅरेनहाइट (°F) या दोन्ही मापनश्रेणी कोणत्या तापमानाला समान असतात?',
+              options: ['0°', '-32°', '-40°', '-273°'],
+              correct: 2,
+              exp: '-40°C हे बरोबर -40°F च्या समान असते.'
+            },
+            {
+              badge: 'RRB NTPC CBT-2',
+              q: 'इलेक्ट्रिक बल्बची फिलामेंट (Filament) कोणत्या धातूची बनवलेली असते?',
+              options: ['नायक्रोम', 'तांबे', 'टंगस्टन (Tungsten)', 'अ‍ॅल्युमिनियम'],
+              correct: 2,
+              exp: 'टंगस्टनचा (W) द्रवणांक खूप उच्च (~3422°C) असल्याने बल्बच्या फिलामेंटसाठी तो वापरतात.'
+            },
+            {
+              badge: 'RRB ALP CBT-2',
+              q: 'A0 आकाराच्या इंजिनिअरिंग ड्रॉइंग शीटचे (Drawing Sheet) क्षेत्रफळ किती असते?',
+              options: ['0.5 m²', '1 m²', '2 m²', '1.5 m²'],
+              correct: 1,
+              exp: 'A0 ड्रॉइंग शीटचे माप 841 × 1189 mm असून तिचे क्षेत्रफळ बरोबर 1 चौरस मीटर (1 m²) असते.'
+            },
+            {
+              badge: 'RRB ALP Safety',
+              q: 'इलेक्ट्रिकल शॉर्ट-सर्किटमुळे लागलेली आग (Class E / Electrical Fire) विझवण्यासाठी कोणते अग्निशामक वापरतात?',
+              options: ['पाणी (Water)', 'फोम (Foam)', 'CO₂ किंवा Dry Powder', 'वाळू आणि पाणी'],
+              correct: 2,
+              exp: 'विजेच्या आगीवर पाणी कधीही वापरू नये; त्यासाठी CO₂ किंवा Dry Chemical Powder वापरतात.'
+            },
+            {
+              badge: 'RRB NTPC CBT-2',
+              q: '१ ब्रिटिश हॉर्सपॉवर (1 HP) म्हणजे किती वॅट (Watts)?',
+              options: ['735.5 W', '746 W', '1000 W', '550 W'],
+              correct: 1,
+              exp: '1 British HP = 746 Watts (आणि 1 Metric HP = 735.5 Watts).'
+            },
+            {
+              badge: 'RRB NTPC CBT-2',
+              q: 'मानवी शरीरात रक्त शुद्ध (Filter) करून युरिया वेगळा करण्याचे काम कोणता अवयव करतो?',
+              options: ['हृदय (Heart)', 'मूत्रपिंड (Kidney)', 'फुफ्फुसे', 'जठर'],
+              correct: 1,
+              exp: 'मूत्रपिंडातील (Kidney) नेफ्रॉन्स रक्तातील टाकाऊ पदार्थ गाळून रक्त शुद्ध करतात.'
+            },
+            {
+              badge: 'RRB NTPC CBT-2',
+              q: 'भारतीय राज्यघटनेतील कोणती घटनादुरुस्ती "मिनी कॉन्स्टिट्यूशन" (Mini Constitution) म्हणून ओळखली जाते?',
+              options: ['42 वी घटनादुरुस्ती (1976)', '44 वी घटनादुरुस्ती (1978)', '73 वी घटनादुरुस्ती (1992)', '86 वी घटनादुरुस्ती (2002)'],
+              correct: 0,
+              exp: '१९७६ च्या ४२ व्या घटनादुरुस्तीने घटनेत अनेक मोठे बदल केल्याने तिला मिनी कॉन्स्टिट्यूशन म्हणतात.'
+            }
+          ]
+        }
+      ];
+
+      // Flatten all 46 questions for Daily Challenge pool
+      const ALL_QUESTIONS = LEVELS.flatMap((lvl) => lvl.questions);
+
+      /* ============================================================
+         2. WEB AUDIO API SOUND ENGINE (100% Synthesized, Zero URLs)
+         ============================================================ */
+      const SoundEngine = {
+        ctx: null,
+        enabled: true,
+
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+              this.ctx = new AudioCtx();
+            }
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+
+        // 1. Realistic Dual-Tone Indian Railways Train Horn
+        playTrainHorn() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const masterGain = this.ctx.createGain();
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(900, now);
+
+            masterGain.gain.setValueAtTime(0.001, now);
+            masterGain.gain.exponentialRampToValueAtTime(0.16, now + 0.08);
+            masterGain.gain.setValueAtTime(0.16, now + 0.55);
+            masterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+
+            filter.connect(masterGain);
+            masterGain.connect(this.ctx.destination);
+
+            // Classic Indian loco dual frequencies (~262Hz + ~330Hz)
+            [262, 330].forEach((freq) => {
+              const osc = this.ctx.createOscillator();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(freq, now);
+              osc.connect(filter);
+              osc.start(now);
+              osc.stop(now + 0.96);
+            });
+          } catch (e) { /* Ignore audio errors gracefully */ }
+        },
+
+        // 2. Soft Modern UI Tap
+        playTap() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(620, now);
+            osc.frequency.exponentialRampToValueAtTime(300, now + 0.045);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.05);
+          } catch (e) {}
+        },
+
+        // 3. Bright Ascending Musical Chime (Higher pitch on combo streaks)
+        playCorrect(streak = 1) {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const pitchBoost = Math.min((streak - 1) * 45, 220);
+            const notes = [523.25 + pitchBoost, 659.25 + pitchBoost, 783.99 + pitchBoost];
+
+            notes.forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'triangle';
+              const start = now + idx * 0.075;
+              osc.frequency.setValueAtTime(freq, start);
+              gain.gain.setValueAtTime(0.001, start);
+              gain.gain.linearRampToValueAtTime(0.16, start + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(start);
+              osc.stop(start + 0.29);
+            });
+          } catch (e) {}
+        },
+
+        // 4. Distinct Low Buzz / Thud on Wrong Answer
+        playWrong() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(165, now);
+            osc.frequency.linearRampToValueAtTime(95, now + 0.24);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.27);
+          } catch (e) {}
+        },
+
+        // 5. Soft Urgent Tick-Tock in Final 5 Seconds
+        playTick(sec) {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(sec % 2 === 0 ? 880 : 720, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.065);
+          } catch (e) {}
+        },
+
+        // 6. Triumphant Victory Fanfare
+        playVictory() {
+          if (!this.enabled) return;
+          try {
+            this.init();
+            if (!this.ctx) return;
+            const now = this.ctx.currentTime;
+            const melody = [
+              { f: 523.25, t: 0, d: 0.14 },
+              { f: 659.25, t: 0.13, d: 0.14 },
+              { f: 783.99, t: 0.26, d: 0.16 },
+              { f: 1046.5, t: 0.42, d: 0.48 }
+            ];
+            melody.forEach((n) => {
+              const osc = this.ctx.createOscillator();
+              const gain = this.ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(n.f, now + n.t);
+              gain.gain.setValueAtTime(0.001, now + n.t);
+              gain.gain.linearRampToValueAtTime(0.18, now + n.t + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+              osc.connect(gain);
+              gain.connect(this.ctx.destination);
+              osc.start(now + n.t);
+              osc.stop(now + n.t + n.d + 0.02);
+            });
+          } catch (e) {}
+        }
+      };
+
+      /* ============================================================
+         3. LOCALSTORAGE STATE MANAGER & RANKS
+         ============================================================ */
+      const STORAGE_KEY = 'railway_express_rrb_mastery_v1';
+
+      function getTodayKey() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function getYesterdayKey() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      const DEFAULT_STATE = {
+        playerName: 'RRB Aspirant',
+        xp: 0,
+        dailyStreak: 0,
+        lastDailyDate: '',
+        unlockedLevel: 1,
+        unlockAll: false,
+        levelStars: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+        levelBest: { 1: null, 2: null, 3: null, 4: null, 5: null },
+        gamesPlayed: 0,
+        totalAnswered: 0,
+        totalCorrect: 0,
+        bestCombo: 0,
+        soundEnabled: true
+      };
+
+      let appState = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            levelStars: { ...DEFAULT_STATE.levelStars, ...(parsed.levelStars || {}) },
+            levelBest: { ...DEFAULT_STATE.levelBest, ...(parsed.levelBest || {}) }
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) { /* Ignore storage quota issues */ }
+      }
+
+      function getRailwayRank(xp) {
+        if (xp >= 500) return { title: 'Chief Controller (चीफ कंट्रोलर)', emoji: '👑' };
+        if (xp >= 300) return { title: 'Station Master (स्टेशन मास्टर)', emoji: '🚉' };
+        if (xp >= 150) return { title: 'Goods Guard (गुड्स गार्ड)', emoji: '🚩' };
+        if (xp >= 50) return { title: 'Ticket Clerk (तिकीट क्लार्क)', emoji: '🎫' };
+        return { title: 'Apprentice (अ‍ॅप्रेंटिस)', emoji: '🧢' };
+      }
+
+      /* Deterministic Seeded PRNG (Mulberry32) for Daily Challenge */
+      function seededShuffle(array, seedStr) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < seedStr.length; i++) {
+          h ^= seedStr.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        let a = h >>> 0;
+        function rand() {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        }
+        const copy = array.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function randomShuffle(array) {
+        const copy = array.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      /* ============================================================
+         4. HTML5 CANVAS CONFETTI CELEBRATION ENGINE
+         ============================================================ */
+      const Confetti = {
+        canvas: document.getElementById('confettiCanvas'),
+        ctx: null,
+        particles: [],
+        animId: null,
+
+        resize() {
+          if (!this.canvas) return;
+          this.canvas.width = window.innerWidth;
+          this.canvas.height = window.innerHeight;
+        },
+
+        launch() {
+          this.resize();
+          this.ctx = this.canvas.getContext('2d');
+          this.particles = [];
+          const colors = ['#f59e0b', '#10b981', '#f97316', '#38bdf8', '#fde047', '#ffffff'];
+          for (let i = 0; i < 95; i++) {
+            this.particles.push({
+              x: Math.random() * this.canvas.width,
+              y: Math.random() * -this.canvas.height * 0.6 - 20,
+              w: 6 + Math.random() * 6,
+              h: 8 + Math.random() * 6,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              vx: (Math.random() - 0.5) * 3.5,
+              vy: 2.5 + Math.random() * 4,
+              rot: Math.random() * 360,
+              vrot: (Math.random() - 0.5) * 10,
+              life: 1
+            });
+          }
+          if (this.animId) cancelAnimationFrame(this.animId);
+          this.loop();
+        },
+
+        loop() {
+          if (!this.ctx) return;
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          let active = 0;
+          this.particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y > this.canvas.height * 0.75) p.life -= 0.02;
+            if (p.life > 0 && p.y < this.canvas.height + 30) {
+              active++;
+              this.ctx.save();
+              this.ctx.globalAlpha = Math.max(0, p.life);
+              this.ctx.translate(p.x, p.y);
+              this.ctx.rotate((p.rot * Math.PI) / 180);
+              this.ctx.fillStyle = p.color;
+              this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              this.ctx.restore();
+            }
+          });
+          if (active > 0) {
+            this.animId = requestAnimationFrame(() => this.loop());
+          } else {
+            this.stop();
+          }
+        },
+
+        stop() {
+          if (this.animId) {
+            cancelAnimationFrame(this.animId);
+            this.animId = null;
+          }
+          if (this.ctx && this.canvas) {
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          }
+        }
+      };
+
+      window.addEventListener('resize', () => Confetti.resize());
+
+      /* ============================================================
+         5. DOM REFERENCES & TOAST / FLOATING SCORE HELPERS
+         ============================================================ */
+      const $ = (id) => document.getElementById(id);
+
+      const screens = {
+        home: $('homeScreen'),
+        quiz: $('quizScreen'),
+        result: $('resultScreen')
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toastEl');
+        $('toastText').textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-4');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-4');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      function spawnFloatingScore(text, colorClass) {
+        const layer = $('floatingScoreLayer');
+        const node = document.createElement('div');
+        node.className = `score-float font-display text-2xl font-extrabold drop-shadow-lg ${colorClass}`;
+        node.textContent = text;
+        layer.appendChild(node);
+        setTimeout(() => node.remove(), 1000);
+      }
+
+      function switchScreen(name) {
+        Object.keys(screens).forEach((k) => {
+          screens[k].classList.toggle('hidden', k !== name);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ============================================================
+         6. HOME SCREEN RENDERING
+         ============================================================ */
+      function updateSoundUI() {
+        SoundEngine.enabled = appState.soundEnabled;
+        $('soundIcon').textContent = appState.soundEnabled ? '🔊' : '🔇';
+        $('soundLabel').textContent = appState.soundEnabled ? 'ON' : 'OFF';
+      }
+
+      function renderHome() {
+        Confetti.stop();
+        clearQuizTimer();
+
+        // Header & Profile
+        const rank = getRailwayRank(appState.xp);
+        $('headerStreakVal').textContent = appState.dailyStreak;
+        $('profileRankEmoji').textContent = rank.emoji;
+        $('profileNameDisplay').textContent = appState.playerName;
+        $('profileRankTitle').textContent = rank.title;
+        $('profileXpVal').textContent = `${appState.xp} XP`;
+        $('profileStreakVal').textContent = appState.dailyStreak;
+        $('profileComboVal').textContent = appState.bestCombo;
+
+        const acc = appState.totalAnswered > 0
+          ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100)
+          : 0;
+        $('profileAccVal').textContent = `${acc}%`;
+
+        // Render Unlocked Badges
+        const badges = [
+          { label: '🚆 पहिला प्रवास', unlocked: appState.gamesPlayed >= 1 },
+          { label: '🔥 डेली फायटर', unlocked: appState.dailyStreak >= 1 },
+          { label: '🎯 ३-स्टार मास्टर', unlocked: Object.values(appState.levelStars).some((s) => s >= 3) },
+          { label: '⚡ कॉम्बो किंग', unlocked: appState.bestCombo >= 5 },
+          { label: '👑 स्टेशन मास्टर', unlocked: appState.levelStars[5] >= 1 }
+        ];
+        const badgesStrip = $('badgesStrip');
+        badgesStrip.innerHTML = badges
+          .map((b) =>
+            b.unlocked
+              ? `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-200">${b.label}</span>`
+              : `<span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-500">🔒 ${b.label.split(' ').slice(1).join(' ')}</span>`
+          )
+          .join('');
+
+        // Daily Challenge Status
+        const today = getTodayKey();
+        const dailyDone = appState.lastDailyDate === today;
+        $('dailyDateLabel').textContent = `आजचा चॅलेंज • ${today}`;
+        if (dailyDone) {
+          $('dailyStatusBadge').textContent = 'पूर्ण ✅';
+          $('dailyStatusBadge').className = 'shrink-0 px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] font-extrabold text-emerald-300';
+          $('startDailyBtn').innerHTML = '<span>🔄 पुन्हा सराव करा (Daily Replay)</span>';
+        } else {
+          $('dailyStatusBadge').textContent = 'LIVE 🔥';
+          $('dailyStatusBadge').className = 'shrink-0 px-2.5 py-1 rounded-xl bg-amber-400/20 border border-amber-400/40 text-[11px] font-extrabold text-amber-300';
+          $('startDailyBtn').innerHTML = '<span>🚆 आजचा चॅलेंज खेळा (10 Qs)</span>';
+        }
+
+        // Unlock All Toggle
+        $('unlockAllToggle').checked = !!appState.unlockAll;
+
+        // Render 5 Railway Stations
+        const stationsList = $('stationsList');
+        stationsList.innerHTML = '';
+
+        LEVELS.forEach((lvl) => {
+          const isUnlocked = appState.unlockAll || lvl.id <= appState.unlockedLevel;
+          const stars = appState.levelStars[lvl.id] || 0;
+          const best = appState.levelBest[lvl.id];
+
+          const starsHtml = [1, 2, 3]
+            .map((s) => `<span class="${s <= stars ? 'text-amber-400' : 'text-slate-600'}">★</span>`)
+            .join('');
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = !isUnlocked;
+          btn.className = isUnlocked
+            ? 'btn-press w-full text-left glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3 border border-white/15 hover:border-amber-400/50 transition'
+            : 'w-full text-left bg-white/[0.03] rounded-2xl p-3.5 flex items-center justify-between gap-3 border border-white/5 opacity-60 cursor-not-allowed';
+
+          btn.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl ${isUnlocked ? 'bg-gradient-to-br from-amber-400/25 to-orange-500/20 border border-amber-400/40' : 'bg-slate-800 border border-slate-700'} flex items-center justify-center text-xl shrink-0">
+                ${isUnlocked ? lvl.icon : '🔒'}
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-extrabold ${isUnlocked ? 'text-white' : 'text-slate-400'} truncate">${lvl.name}</p>
+                <p class="text-[11px] text-slate-400 truncate">${lvl.subtitle} • ${lvl.questionCount} Qs</p>
+                ${best !== null ? `<p class="text-[10px] font-bold text-emerald-400 mt-0.5">बेस्ट स्कोर: ${best.toFixed(2)}/${lvl.questionCount}</p>` : ''}
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-sm tracking-tight leading-none">${starsHtml}</div>
+              <span class="inline-block mt-1.5 text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg ${isUnlocked ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-slate-800 text-slate-500'}">
+                ${isUnlocked ? 'PLAY ➔' : 'LOCKED'}
+              </span>
+            </div>
+          `;
+
+          if (isUnlocked) {
+            btn.addEventListener('click', () => {
+              SoundEngine.playTap();
+              startQuiz('level', lvl.id);
+            });
+          }
+          stationsList.appendChild(btn);
+        });
+      }
+
+      /* ============================================================
+         7. ACTIVE QUIZ SESSION STATE & GAMEPLAY ENGINE
+         ============================================================ */
+      const QUESTION_TIME = 25;
+      let session = null;
+      let timerInterval = null;
+
+      function clearQuizTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startQuiz(mode, levelId = null) {
+        SoundEngine.playTrainHorn();
+        Confetti.stop();
+        clearQuizTimer();
+
+        let qs = [];
+        let title = '';
+        if (mode === 'daily') {
+          const today = getTodayKey();
+          qs = seededShuffle(ALL_QUESTIONS, `RRB-DAILY-${today}`).slice(0, 10);
+          title = `🔥 रोजचा चॅलेंज (${today})`;
+        } else {
+          const lvl = LEVELS.find((l) => l.id === levelId) || LEVELS[0];
+          qs = randomShuffle(lvl.questions).slice(0, lvl.questionCount);
+          title = `${lvl.icon} ${lvl.name}`;
+        }
+
+        session = {
+          mode,
+          levelId,
+          title,
+          questions: qs,
+          currentIndex: 0,
+          score: 0,
+          correct: 0,
+          wrong: 0,
+          skipped: 0,
+          currentStreak: 0,
+          bestStreak: 0,
+          answered: false,
+          timeLeft: QUESTION_TIME,
+          timerFrozen: false,
+          lifelines: { fifty: true, freeze: true, skip: true },
+          statuses: new Array(qs.length).fill('pending'), // 'pending' | 'correct' | 'wrong' | 'skip'
+          history: []
+        };
+
+        switchScreen('quiz');
+        renderTrackDots();
+        loadQuestion();
+      }
+
+      function renderTrackDots() {
+        const container = $('trackDotsContainer');
+        container.innerHTML = '';
+        session.statuses.forEach((st, idx) => {
+          const dot = document.createElement('div');
+          let cls = 'w-3 h-3 rounded-full border-2 transition-all duration-300 z-10 ';
+          if (st === 'correct') {
+            cls += 'bg-emerald-400 border-emerald-200 shadow-[0_0_8px_#10b981]';
+          } else if (st === 'wrong') {
+            cls += 'bg-rose-500 border-rose-200 shadow-[0_0_8px_#f43f5e]';
+          } else if (st === 'skip') {
+            cls += 'bg-slate-400 border-slate-200';
+          } else if (idx === session.currentIndex) {
+            cls += 'bg-amber-400 border-white scale-125 shadow-[0_0_10px_#f59e0b]';
+          } else {
+            cls += 'bg-[#0b132b] border-slate-500';
+          }
+          dot.className = cls;
+          container.appendChild(dot);
+        });
+
+        // Position mini train above current station dot
+        const total = session.questions.length;
+        const pct = total > 1 ? (session.currentIndex / (total - 1)) * 100 : 0;
+        $('miniTrainIcon').style.left = `${pct}%`;
+      }
+
+      function updateLifelinesUI() {
+        const setBtn = (id, available) => {
+          const el = $(id);
+          el.disabled = !available || session.answered;
+          el.classList.toggle('opacity-35', !available);
+          el.classList.toggle('cursor-not-allowed', !available || session.answered);
+        };
+        setBtn('lifeline5050', session.lifelines.fifty);
+        setBtn('lifelineFreeze', session.lifelines.freeze);
+        setBtn('lifelineSkip', session.lifelines.skip);
+      }
+
+      function loadQuestion() {
+        clearQuizTimer();
+        session.answered = false;
+        session.timeLeft = QUESTION_TIME;
+        session.timerFrozen = false;
+
+        const qObj = session.questions[session.currentIndex];
+        const total = session.questions.length;
+
+        $('quizModeTitle').textContent = session.title;
+        $('qIndexDisplay').textContent = `${session.currentIndex + 1}/${total}`;
+        $('liveScoreDisplay').textContent = session.score.toFixed(2);
+        $('examBadge').textContent = `📌 ${qObj.badge}`;
+        $('questionText').textContent = qObj.q;
+
+        // Reset card & status pill
+        const qCard = $('questionCard');
+        qCard.classList.remove('animate-shake', 'animate-correct');
+        const statusPill = $('answerStatusPill');
+        statusPill.classList.add('hidden');
+        $('explanationBox').classList.add('hidden');
+
+        // Combo Badge
+        if (session.currentStreak >= 3) {
+          $('comboBadge').classList.remove('hidden');
+          $('comboCountVal').textContent = session.currentStreak;
+        } else {
+          $('comboBadge').classList.add('hidden');
+        }
+
+        // Render Options
+        const optionsList = $('optionsList');
+        optionsList.innerHTML = '';
+        const letters = ['A', 'B', 'C', 'D'];
+
+        qObj.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.index = idx;
+          btn.className = 'option-btn btn-press w-full text-left p-3.5 rounded-2xl glass-card hover:bg-white/10 border border-white/15 flex items-center gap-3 transition';
+          btn.innerHTML = `
+            <span class="opt-letter w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-xs font-extrabold text-amber-300 shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm font-bold text-white leading-snug flex-1">${optText}</span>
+            <span class="opt-mark text-base shrink-0"></span>
+          `;
+          btn.addEventListener('click', () => handleOptionSelect(idx));
+          optionsList.appendChild(btn);
+        });
+
+        renderTrackDots();
+        updateLifelinesUI();
+        startQuestionTimer();
+      }
+
+      function startQuestionTimer() {
+        updateTimerVisual();
+        timerInterval = setInterval(() => {
+          if (session.answered || session.timerFrozen) return;
+          session.timeLeft--;
+          updateTimerVisual();
+
+          if (session.timeLeft <= 5 && session.timeLeft > 0) {
+            SoundEngine.playTick(session.timeLeft);
+          }
+
+          if (session.timeLeft <= 0) {
+            clearQuizTimer();
+            handleSkipOrTimeout(true);
+          }
+        }, 1000);
+      }
+
+      function updateTimerVisual() {
+        const pill = $('timerPill');
+        const bar = $('timerProgressBar');
+        const val = $('timerVal');
+        const icon = $('timerIcon');
+
+        if (session.timerFrozen) {
+          icon.textContent = '❄️';
+          val.textContent = `${session.timeLeft}s`;
+          pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/25 border border-sky-400 shrink-0';
+          bar.className = 'h-full bg-sky-400 rounded-full transition-all duration-300';
+          return;
+        }
+
+        icon.textContent = '⏱️';
+        val.textContent = `${session.timeLeft}s`;
+        const pct = Math.max(0, (session.timeLeft / QUESTION_TIME) * 100);
+        bar.style.width = `${pct}%`;
+
+        if (session.timeLeft <= 5) {
+          pill.className = 'timer-urgent flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/25 border border-rose-400 shrink-0';
+          val.className = 'text-sm font-extrabold text-rose-300 tabular-nums';
+          bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-1000 ease-linear';
+        } else {
+          pill.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0b132b] border border-amber-400/40 shrink-0';
+          val.className = 'text-sm font-extrabold text-amber-300 tabular-nums';
+          bar.className = 'h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500 rounded-full transition-all duration-1000 ease-linear';
+        }
+      }
+
+      function handleOptionSelect(selectedIdx) {
+        if (session.answered) return;
+        session.answered = true;
+        clearQuizTimer();
+
+        const qObj = session.questions[session.currentIndex];
+        const isCorrect = selectedIdx === qObj.correct;
+        const buttons = document.querySelectorAll('.option-btn');
+        const statusPill = $('answerStatusPill');
+
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          const idx = Number(btn.dataset.index);
+          if (idx === qObj.correct) {
+            btn.className = 'option-btn w-full text-left p-3.5 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 flex items-center gap-3';
+            btn.querySelector('.opt-mark').textContent = '✅';
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.className = 'option-btn w-full text-left p-3.5 rounded-2xl bg-rose-500/25 border-2 border-rose-400 flex items-center gap-3';
+            btn.querySelector('.opt-mark').textContent = '❌';
+          } else {
+            btn.classList.add('opacity-45');
+          }
+        });
+
+        if (isCorrect) {
+          session.score = Math.round((session.score + 1) * 100) / 100;
+          session.correct++;
+          session.currentStreak++;
+          if (session.currentStreak > session.bestStreak) session.bestStreak = session.currentStreak;
+          session.statuses[session.currentIndex] = 'correct';
+
+          SoundEngine.playCorrect(session.currentStreak);
+          $('questionCard').classList.add('animate-correct');
+          spawnFloatingScore('+1.00', 'text-emerald-400');
+
+          statusPill.textContent = 'बरोबर! (+1)';
+          statusPill.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/25 text-emerald-300 border border-emerald-400/40';
+        } else {
+          session.score = Math.round((session.score - 0.33) * 100) / 100;
+          session.wrong++;
+          session.currentStreak = 0;
+          session.statuses[session.currentIndex] = 'wrong';
+
+          SoundEngine.playWrong();
+          $('questionCard').classList.add('animate-shake');
+          spawnFloatingScore('-0.33', 'text-rose-400');
+
+          statusPill.textContent = 'चुकले! (-0.33)';
+          statusPill.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-rose-500/25 text-rose-300 border border-rose-400/40';
+        }
+
+        session.history.push({
+          q: qObj.q,
+          options: qObj.options,
+          correct: qObj.correct,
+          selected: selectedIdx,
+          exp: qObj.exp,
+          outcome: isCorrect ? 'correct' : 'wrong'
+        });
+
+        finalizeQuestionStep(qObj);
+      }
+
+      function handleSkipOrTimeout(isTimeout) {
+        if (session.answered) return;
+        session.answered = true;
+        clearQuizTimer();
+
+        const qObj = session.questions[session.currentIndex];
+        session.skipped++;
+        session.currentStreak = 0;
+        session.statuses[session.currentIndex] = 'skip';
+
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach((btn) => {
+          btn.disabled = true;
+          const idx = Number(btn.dataset.index);
+          if (idx === qObj.correct) {
+            btn.className = 'option-btn w-full text-left p-3.5 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400/80 flex items-center gap-3';
+            btn.querySelector('.opt-mark').textContent = '✅';
+          } else {
+            btn.classList.add('opacity-45');
+          }
+        });
+
+        if (isTimeout) SoundEngine.playWrong();
+        else SoundEngine.playTap();
+
+        spawnFloatingScore('0.00', 'text-slate-300');
+
+        const statusPill = $('answerStatusPill');
+        statusPill.textContent = isTimeout ? 'वेळ संपली (0)' : 'Skipped (0)';
+        statusPill.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-slate-500/30 text-slate-200 border border-slate-400/40';
+
+        session.history.push({
+          q: qObj.q,
+          options: qObj.options,
+          correct: qObj.correct,
+          selected: null,
+          exp: qObj.exp,
+          outcome: isTimeout ? 'timeout' : 'skip'
+        });
+
+        finalizeQuestionStep(qObj);
+      }
+
+      function finalizeQuestionStep(qObj) {
+        $('liveScoreDisplay').textContent = session.score.toFixed(2);
+        if (session.currentStreak >= 3) {
+          $('comboBadge').classList.remove('hidden');
+          $('comboCountVal').textContent = session.currentStreak;
+        } else {
+          $('comboBadge').classList.add('hidden');
+        }
+
+        renderTrackDots();
+        updateLifelinesUI();
+
+        $('explanationText').textContent = qObj.exp;
+        const isLast = session.currentIndex === session.questions.length - 1;
+        $('nextQuestionBtnText').textContent = isLast ? '🏆 निकाल पहा (View Scorecard)' : 'पुढचा प्रश्न ➔';
+        $('explanationBox').classList.remove('hidden');
+      }
+
+      /* ============================================================
+         8. LIFELINES LOGIC
+         ============================================================ */
+      $('lifeline5050').addEventListener('click', () => {
+        if (!session || session.answered || !session.lifelines.fifty) return;
+        SoundEngine.playTap();
+        session.lifelines.fifty = false;
+
+        const qObj = session.questions[session.currentIndex];
+        const wrongIndices = [0, 1, 2, 3].filter((i) => i !== qObj.correct);
+        const toHide = randomShuffle(wrongIndices).slice(0, 2);
+
+        document.querySelectorAll('.option-btn').forEach((btn) => {
+          const idx = Number(btn.dataset.index);
+          if (toHide.includes(idx)) {
+            btn.disabled = true;
+            btn.classList.add('opacity-20', 'line-through', 'pointer-events-none');
+          }
+        });
+        updateLifelinesUI();
+        showToast('✂️ 50-50 वापरले: २ चुकीचे पर्याय हटवले!');
+      });
+
+      $('lifelineFreeze').addEventListener('click', () => {
+        if (!session || session.answered || !session.lifelines.freeze) return;
+        SoundEngine.playTap();
+        session.lifelines.freeze = false;
+        session.timerFrozen = true;
+        updateTimerVisual();
+        updateLifelinesUI();
+        showToast('❄️ टायमर थांबवला आहे! निवांत विचार करा.');
+      });
+
+      $('lifelineSkip').addEventListener('click', () => {
+        if (!session || session.answered || !session.lifelines.skip) return;
+        session.lifelines.skip = false;
+        handleSkipOrTimeout(false);
+        showToast('⏭️ प्रश्न Skip केला (0 Negative Marking)');
+      });
+
+      $('nextQuestionBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        if (session.currentIndex < session.questions.length - 1) {
+          session.currentIndex++;
+          loadQuestion();
+        } else {
+          finishQuiz();
+        }
+      });
+
+      /* ============================================================
+         9. RESULTS, PROGRESSION SAVE & WHATSAPP SHARING
+         ============================================================ */
+      let lastShareMessage = '';
+
+      function finishQuiz() {
+        clearQuizTimer();
+        const total = session.questions.length;
+        const pct = Math.max(0, (session.score / total) * 100);
+        const attempted = session.correct + session.wrong;
+        const accuracy = attempted > 0 ? Math.round((session.correct / attempted) * 100) : 0;
+
+        // Calculate Stars & Pass Status
+        let stars = 0;
+        if (pct >= 80) stars = 3;
+        else if (pct >= 60) stars = 2;
+        else if (pct >= 50) stars = 1;
+        const passed = pct >= 50;
+
+        // XP Calculation
+        const xpEarned = Math.max(5, Math.round(session.correct * 10 + (passed ? 20 : 0) + session.bestStreak * 2));
+
+        // Update Persistent Profile State
+        appState.xp += xpEarned;
+        appState.gamesPlayed += 1;
+        appState.totalAnswered += attempted;
+        appState.totalCorrect += session.correct;
+        if (session.bestStreak > appState.bestCombo) appState.bestCombo = session.bestStreak;
+
+        if (session.mode === 'daily') {
+          const today = getTodayKey();
+          const yesterday = getYesterdayKey();
+          if (appState.lastDailyDate !== today) {
+            if (appState.lastDailyDate === yesterday) {
+              appState.dailyStreak += 1;
+            } else {
+              appState.dailyStreak = 1;
+            }
+            appState.lastDailyDate = today;
+          }
+        } else if (session.mode === 'level') {
+          const lid = session.levelId;
+          if (stars > (appState.levelStars[lid] || 0)) appState.levelStars[lid] = stars;
+          if (appState.levelBest[lid] === null || session.score > appState.levelBest[lid]) {
+            appState.levelBest[lid] = session.score;
+          }
+          if (passed && lid < LEVELS.length && appState.unlockedLevel <= lid) {
+            appState.unlockedLevel = lid + 1;
+          }
+        }
+
+        saveState();
+
+        // Audio + Confetti on Win
+        if (passed) {
+          SoundEngine.playVictory();
+          Confetti.launch();
+        } else {
+          SoundEngine.playTap();
+        }
+
+        // Populate Result Ticket UI
+        const rank = getRailwayRank(appState.xp);
+        $('headerStreakVal').textContent = appState.dailyStreak;
+        $('resModeLabel').textContent = session.title;
+        $('resPlayerName').textContent = appState.playerName;
+        $('resRankTitle').textContent = `${rank.emoji} ${rank.title}`;
+
+        const passBadge = $('resPassBadge');
+        if (passed) {
+          passBadge.textContent = 'CLEARED ✅';
+          passBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/25 text-emerald-300 border border-emerald-400/50';
+        } else {
+          passBadge.textContent = 'TRY AGAIN 💪';
+          passBadge.className = 'px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/25 text-rose-300 border border-rose-400/50';
+        }
+
+        $('resStarsRow').innerHTML = [1, 2, 3]
+          .map((s) => `<span class="${s <= stars ? 'text-amber-400 drop-shadow-[0_0_8px_rgba(245,158,11,0.7)]' : 'text-slate-600'}">★</span>`)
+          .join('');
+
+        $('resFinalScore').textContent = session.score.toFixed(2);
+        $('resMaxScore').textContent = ` / ${total}`;
+        $('resAccuracy').textContent = `${accuracy}%`;
+        $('resCorrect').textContent = session.correct;
+        $('resWrong').textContent = session.wrong;
+        $('resSkipped').textContent = session.skipped;
+        $('resBestStreak').textContent = `${session.bestStreak}x`;
+        $('resXpEarned').textContent = `+${xpEarned} XP`;
+
+        // Next Level Button Visibility
+        const nextLvlBtn = $('nextLevelBtn');
+        if (session.mode === 'level' && session.levelId < LEVELS.length && (passed || appState.unlockAll)) {
+          nextLvlBtn.classList.remove('hidden');
+          nextLvlBtn.onclick = () => {
+            SoundEngine.playTap();
+            startQuiz('level', session.levelId + 1);
+          };
+        } else {
+          nextLvlBtn.classList.add('hidden');
+        }
+
+        // Build WhatsApp Share Text
+        const starText = stars > 0 ? '⭐'.repeat(stars) : '🎯 सराव सुरू!';
+        lastShareMessage =
+`🚆 *RAILWAY EXPRESS : RRB Mastery Game*
+_(RRB Updates Special Edition)_
+
+👤 *नाव:* ${appState.playerName}
+🏅 *रँक:* ${rank.emoji} ${rank.title}
+📍 *मोड:* ${session.title}
+
+📊 *अंतिम स्कोर:* *${session.score.toFixed(2)} / ${total}* ${starText}
+🎯 *अचूकता (Accuracy):* ${accuracy}%
+✅ बरोबर: ${session.correct} | ❌ चुकीचे: ${session.wrong} | ⏭️ Skip: ${session.skipped}
+🔥 *बेस्ट कॉम्बो:* ${session.bestStreak}x | *डेली स्ट्रीक:* ${appState.dailyStreak} दिवस
+
+तुम्ही माझा स्कोर मोडू शकता का? आताच खेळा! 👇
+_Developed by Er Onkar Dhuri_`;
+
+        // Populate Expandable Review Answers
+        $('reviewContainer').classList.add('hidden');
+        $('reviewArrow').style.transform = 'rotate(0deg)';
+        $('reviewContainer').innerHTML = session.history
+          .map((item, idx) => {
+            const badge =
+              item.outcome === 'correct'
+                ? '<span class="text-emerald-400 font-extrabold">✅ बरोबर</span>'
+                : item.outcome === 'wrong'
+                ? '<span class="text-rose-400 font-extrabold">❌ चुकले</span>'
+                : '<span class="text-slate-400 font-extrabold">⏭️ Skip</span>';
+
+            return `
+              <div class="p-4 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-amber-300">Q${idx + 1}.</span>
+                  ${badge}
+                </div>
+                <p class="text-white font-bold leading-relaxed">${item.q}</p>
+                <p class="text-emerald-300 font-semibold">✔ बरोबर उत्तर: ${item.options[item.correct]}</p>
+                ${item.outcome === 'wrong' ? `<p class="text-rose-300">✖ तुमचे उत्तर: ${item.options[item.selected]}</p>` : ''}
+                <p class="text-slate-300 leading-relaxed bg-white/5 p-2 rounded-xl border border-white/10">💡 ${item.exp}</p>
+              </div>
+            `;
+          })
+          .join('');
+
+        switchScreen('result');
+      }
+
+      /* ============================================================
+         10. EVENT LISTENERS & INITIALIZATION
+         ============================================================ */
+      $('soundToggleBtn').addEventListener('click', () => {
+        appState.soundEnabled = !appState.soundEnabled;
+        saveState();
+        updateSoundUI();
+        if (appState.soundEnabled) SoundEngine.playTap();
+        showToast(appState.soundEnabled ? '🔊 साउंड चालू केला' : '🔇 साउंड बंद केला');
+      });
+
+      $('headerHomeBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        renderHome();
+        switchScreen('home');
+      });
+
+      // Editable Player Name
+      $('editNameBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        const box = $('editNameBox');
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) {
+          $('nameInputField').value = appState.playerName;
+          $('nameInputField').focus();
+        }
+      });
+
+      $('saveNameBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        const val = $('nameInputField').value.trim();
+        if (val.length >= 2) {
+          appState.playerName = val;
+          saveState();
+          $('profileNameDisplay').textContent = val;
+          $('editNameBox').classList.add('hidden');
+          showToast(`✅ नाव अपडेट झाले: ${val}`);
+        } else {
+          showToast('कृपया किमान २ अक्षरांचे नाव लिहा!');
+        }
+      });
+
+      $('nameInputField').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') $('saveNameBtn').click();
+      });
+
+      // Daily Challenge Launch
+      $('startDailyBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        startQuiz('daily');
+      });
+
+      // Unlock All / Practice Toggle
+      $('unlockAllToggle').addEventListener('change', (e) => {
+        SoundEngine.playTap();
+        appState.unlockAll = e.target.checked;
+        saveState();
+        renderHome();
+        showToast(appState.unlockAll ? '🔓 सर्व ५ स्टेशन्स सराव करण्यासाठी अनलॉक!' : '🔒 प्रगतीनुसार लॉक मोड चालू');
+      });
+
+      // Result Screen Actions
+      $('whatsappShareBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        const url = `https://wa.me/?text=${encodeURIComponent(lastShareMessage)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      $('copyScoreBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = lastShareMessage;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('📋 स्कोर मेसेज कॉपी झाला! आता WhatsApp वर पेस्ट करा.');
+        } catch (e) {
+          showToast('कॉपी करताना अडचण आली, कृपया WhatsApp बटण वापरा.');
+        }
+      });
+
+      $('playAgainBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        if (session) startQuiz(session.mode, session.levelId);
+      });
+
+      $('backHomeBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        renderHome();
+        switchScreen('home');
+      });
+
+      $('toggleReviewBtn').addEventListener('click', () => {
+        SoundEngine.playTap();
+        const rev = $('reviewContainer');
+        const hidden = rev.classList.toggle('hidden');
+        $('reviewArrow').style.transform = hidden ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      // Boot Application
+      window.onload = function () {
+        updateSoundUI();
+        renderHome();
+        switchScreen('home');
+      };
+    })();
+  </script>
+</body>
+</html>
